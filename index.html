@@ -3,58 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mind Palace</title></title>
+    <title>Mind Palace</title>
+    <meta name="description" content="Mind Palace — anything, everything, nothing.">
+    <meta name="theme-color" content="#080b14">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="bg1.png">
     <link rel="preload" as="image" href="sky-mask.png">
     <style>
+        :root {
+            --bg-url: url('bg1.png');
+            --mask-url: url('sky-mask.png');
+            --px: 0px;
+            --py: 0px;
+            --cycle: 18s;
+        }
+
         * {
             box-sizing: border-box;
         }
-        body, html {
+
+        html, body {
             margin: 0;
             padding: 0;
             height: 100%;
             width: 100%;
-            font-family: 'Montserrat', sans-serif;
-            background-color: #000;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #060911;
             color: #ffffff;
             overflow: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* BACKGROUND IMAGE
-           Uses bg1.png from your repository.
-           The plate is still. A masked copy of the sky drifts above it,
-           and a soft curtain shimmers in the aurora. sky-mask.png is
-           clear on the peaks, so the mountains never move.
-        */
-        .background-overlay {
+        /* =========================================================
+           SCENE STAGE & PARALLAX LAYERS
+           The mountain plate stays anchored while the masked sky
+           drifts, breathes, and shimmers with aurora light bands
+           and subtle zenith starlight.
+        ========================================================= */
+        .stage {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('bg1.png');
+            inset: -18px;
+            z-index: 1;
+            overflow: hidden;
+            transform: translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 0);
+            will-change: transform;
+        }
+
+        .background-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: var(--bg-url);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            z-index: 1;
-            overflow: hidden;
         }
 
         .sky-window {
             position: absolute;
             inset: 0;
-            z-index: 1;
+            z-index: 2;
             overflow: hidden;
             pointer-events: none;
-            -webkit-mask-image: url('sky-mask.png');
-            mask-image: url('sky-mask.png');
+            -webkit-mask-image: var(--mask-url);
+            mask-image: var(--mask-url);
             -webkit-mask-repeat: no-repeat;
             mask-repeat: no-repeat;
             -webkit-mask-position: center;
@@ -65,7 +81,7 @@
 
         .sky-drift,
         .sky-window::before {
-            background-image: url('bg1.png');
+            background-image: var(--bg-url);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -73,103 +89,107 @@
 
         .sky-drift {
             position: absolute;
-            inset: 0;
+            inset: -2%;
             z-index: 1;
-            transform-origin: 50% 18%;
-            animation: aurora-drift 10s ease-in-out infinite;
+            transform-origin: 50% 22%;
+            animation: aurora-drift 14s ease-in-out infinite;
             will-change: transform, filter;
         }
 
-        /* A second exposure of the same sky, out of phase, so highlights breathe. */
+        /* Out-of-phase luminance exposure so nacreous highlights breathe */
         .sky-window::before {
             content: '';
             position: absolute;
-            inset: 0;
+            inset: -2%;
             z-index: 2;
-            transform-origin: 40% 10%;
+            transform-origin: 42% 14%;
             mix-blend-mode: soft-light;
-            animation: aurora-sheen 6.5s ease-in-out infinite;
+            animation: aurora-sheen 8.5s ease-in-out infinite;
             will-change: transform, opacity;
         }
 
-        /* Soft columns of light that travel across the aurora. */
+        /* Subtle zenith starfield twinkle strictly inside the sky mask */
+        .sky-stars {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        /* Ethereal curtains of aurora light sweeping behind the peaks */
         .aurora-band {
             position: absolute;
-            top: -8%;
+            top: -12%;
             left: 0;
-            height: 70%;
-            width: 36%;
-            z-index: 3;
+            height: 76%;
+            width: 34%;
+            z-index: 4;
             border-radius: 50%;
-            filter: blur(6px);
+            filter: blur(22px);
             mix-blend-mode: plus-lighter;
             pointer-events: none;
             will-change: transform, opacity;
         }
 
         .aurora-band-a {
-            background: radial-gradient(ellipse at 50% 42%, rgba(140, 255, 235, 1), rgba(0, 230, 190, 0.62) 42%, transparent 70%);
-            animation: aurora-band 7.5s ease-in-out infinite;
+            background: radial-gradient(ellipse at 50% 42%, rgba(120, 255, 224, 0.72), rgba(16, 212, 178, 0.36) 44%, transparent 72%);
+            animation: aurora-band 11s ease-in-out infinite;
         }
 
         .aurora-band-b {
-            background: radial-gradient(ellipse at 50% 48%, rgba(230, 150, 255, 1), rgba(140, 40, 230, 0.55) 44%, transparent 72%);
-            animation: aurora-band 10s ease-in-out infinite reverse;
-            animation-delay: -3.5s;
+            background: radial-gradient(ellipse at 50% 48%, rgba(208, 148, 255, 0.62), rgba(122, 68, 224, 0.30) 46%, transparent 74%);
+            animation: aurora-band 14.5s ease-in-out infinite reverse;
+            animation-delay: -4.2s;
         }
 
         .aurora-band-c {
-            background: radial-gradient(ellipse at 50% 40%, rgba(255, 214, 120, 1), rgba(255, 120, 40, 0.5) 44%, transparent 70%);
-            animation: aurora-band 8.5s ease-in-out infinite;
-            animation-delay: -5s;
+            background: radial-gradient(ellipse at 50% 44%, rgba(255, 224, 152, 0.58), rgba(240, 152, 82, 0.24) 44%, transparent 72%);
+            animation: aurora-band 12.5s ease-in-out infinite;
+            animation-delay: -6.8s;
         }
 
         @keyframes aurora-drift {
             0%, 100% {
-                transform: scale(1) translate3d(0, 0, 0);
+                transform: scale(1.01) translate3d(0, 0, 0);
                 filter: saturate(1) brightness(1);
             }
-            34% {
-                transform: scale(1.12) translate3d(5.2%, -2%, 0);
-                filter: saturate(1.45) brightness(1.14);
+            35% {
+                transform: scale(1.08) translate3d(3.2%, -1.4%, 0);
+                filter: saturate(1.28) brightness(1.1);
             }
-            67% {
-                transform: scale(1.05) translate3d(-4.4%, 1.2%, 0);
-                filter: saturate(1.22) brightness(1.04);
+            68% {
+                transform: scale(1.04) translate3d(-2.8%, 0.9%, 0);
+                filter: saturate(1.16) brightness(1.04);
             }
         }
 
         @keyframes aurora-sheen {
-            0%, 100% { transform: scale(1.03) translate3d(2.4%, 0.3%, 0); opacity: 0.22; }
-            50%      { transform: scale(1.14) translate3d(-5%, 0.6%, 0); opacity: 0.82; }
+            0%, 100% { transform: scale(1.02) translate3d(1.8%, 0.2%, 0); opacity: 0.18; }
+            50%      { transform: scale(1.10) translate3d(-3.4%, 0.5%, 0); opacity: 0.68; }
         }
 
         @keyframes aurora-band {
-            0%, 100% { transform: translate3d(-30%, 0, 0) scaleY(1.08); opacity: 0.55; }
-            50%      { transform: translate3d(250%, -4%, 0) scaleY(1.16); opacity: 0.95; }
+            0%, 100% { transform: translate3d(-35%, 0, 0) scaleY(1.05) skewX(-6deg); opacity: 0.35; }
+            50%      { transform: translate3d(260%, -3%, 0) scaleY(1.15) skewX(6deg); opacity: 0.72; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .sky-window {
-                display: none;
-            }
-
-            /* No dust and no reprise — the three lines stay stacked and still. */
-            .nothing-dust,
-            .ensemble {
-                display: none;
-            }
-        }
-
-        /* Dark overlay for text clarity */
+        /* Cinematic atmospheric vignette for effortless typography legibility */
         .veil {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.15);
-            z-index: 4;
+            position: fixed;
+            inset: 0;
+            z-index: 2;
             pointer-events: none;
+            background:
+                radial-gradient(ellipse 72% 52% at 50% 48%, rgba(6, 10, 20, 0.08) 0%, rgba(5, 8, 16, 0.42) 100%),
+                linear-gradient(180deg, rgba(6, 10, 20, 0.26) 0%, rgba(6, 10, 20, 0.04) 28%, rgba(6, 10, 20, 0.06) 72%, rgba(5, 8, 16, 0.48) 100%);
         }
 
+        /* =========================================================
+           CENTERPIECE TYPOGRAPHY
+        ========================================================= */
         .container {
             height: 100%;
             display: flex;
@@ -177,42 +197,49 @@
             justify-content: center;
             align-items: center;
             position: relative;
-            z-index: 3;
+            z-index: 5;
+            padding: 0 20px;
+            transform: translate3d(calc(var(--px) * -0.18), calc(var(--py) * -0.18), 0);
+            will-change: transform;
         }
 
         h1 {
+            margin: 0;
             text-transform: uppercase;
             text-align: center;
-            line-height: 1.1;
-            letter-spacing: 0.15em;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            line-height: 1.12;
+            letter-spacing: 0.18em;
+            text-shadow:
+                0 6px 28px rgba(4, 8, 18, 0.72),
+                0 0 42px rgba(130, 235, 220, 0.14);
         }
 
         .line-1 {
             display: block;
-            font-size: clamp(2rem, 5vw, 4rem);
+            font-size: clamp(1.8rem, 4.8vw, 3.8rem);
             font-weight: 700;
-            color: #f0f0f0;
+            color: #f4f7fb;
+            letter-spacing: 0.22em;
         }
 
         .line-2 {
             display: block;
-            font-size: clamp(3rem, 8vw, 6rem);
+            font-size: clamp(2.6rem, 7.6vw, 5.8rem);
             font-weight: 900;
             color: #ffffff;
             margin: 10px 0;
+            letter-spacing: 0.14em;
         }
 
         .line-3 {
             display: block;
-            font-size: clamp(2rem, 5vw, 4rem);
+            font-size: clamp(1.8rem, 4.8vw, 3.8rem);
             font-weight: 300;
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(238, 245, 255, 0.78);
             font-style: italic;
+            letter-spacing: 0.24em;
         }
 
-        /* The solid word is what reduced-motion and screen readers get.
-           Shards and the stacked reprise are motion-only. */
         .nothing-solid {
             display: contents;
         }
@@ -225,48 +252,47 @@
 
         /* 18s score:
            ANYTHING and EVERYTHING crossfade, NOTHING holds, then
-           loosens into fine dust and blows away on the aurora.
+           dissolves into luminous dust and drifts on the aurora.
            All three words then rest in the original stack before
-           ANYTHING returns. prefers-reduced-motion never enters. */
+           ANYTHING returns. */
         @media (prefers-reduced-motion: no-preference) {
-            h1 {
+            body:not(.is-still) h1 {
                 display: grid;
                 justify-items: center;
                 align-items: center;
-                --cycle: 18s;
             }
 
-            h1 > .line-1,
-            h1 > .line-2,
-            h1 > .line-3,
-            h1 > .ensemble {
+            body:not(.is-still) h1 > .line-1,
+            body:not(.is-still) h1 > .line-2,
+            body:not(.is-still) h1 > .line-3,
+            body:not(.is-still) h1 > .ensemble {
                 grid-area: 1 / 1;
             }
 
-            h1 > .line-1,
-            h1 > .line-2,
-            h1 > .line-3 {
+            body:not(.is-still) h1 > .line-1,
+            body:not(.is-still) h1 > .line-2,
+            body:not(.is-still) h1 > .line-3 {
                 margin: 0;
             }
 
-            h1 > .line-1 { animation: solo-anything var(--cycle) linear infinite; }
-            h1 > .line-2 { animation: solo-everything var(--cycle) linear infinite; }
+            body:not(.is-still) h1 > .line-1 { animation: solo-anything var(--cycle) linear infinite; }
+            body:not(.is-still) h1 > .line-2 { animation: solo-everything var(--cycle) linear infinite; }
 
-            h1 > .line-3 {
+            body:not(.is-still) h1 > .line-3 {
                 position: relative;
                 z-index: 1;
                 white-space: nowrap;
                 animation: nothing-slot var(--cycle) linear infinite;
             }
 
-            .nothing-solid {
+            body:not(.is-still) .nothing-solid {
                 display: block;
                 position: relative;
                 z-index: 2;
                 animation: nothing-solid var(--cycle) linear infinite;
             }
 
-            .nothing-dust {
+            body:not(.is-still) .nothing-dust {
                 display: block;
                 position: absolute;
                 z-index: 1;
@@ -275,13 +301,21 @@
                 pointer-events: none;
             }
 
-            .ensemble {
+            body:not(.is-still) .ensemble {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 z-index: 2;
                 pointer-events: none;
                 animation: ensemble-beat var(--cycle) linear infinite;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sky-window,
+            .nothing-dust,
+            .ensemble {
+                display: none;
             }
         }
 
@@ -342,7 +376,7 @@
             0%, 26.39% { opacity: 0; filter: brightness(1); }
             29.72% { opacity: 1; filter: brightness(1); animation-timing-function: linear; }
             42.22% { opacity: 1; filter: brightness(1); animation-timing-function: ease-out; }
-            43.6% { opacity: 1; filter: brightness(1.12); }
+            43.6% { opacity: 1; filter: brightness(1.16); }
             44.72%, 100% { opacity: 0; filter: brightness(1); }
         }
 
@@ -367,20 +401,21 @@
                 transform: translateY(-0.1em);
             }
         }
-
     </style>
 </head>
 <body>
-    <div class="background-overlay" aria-hidden="true">
+    <div class="stage" aria-hidden="true">
+        <div class="background-overlay"></div>
         <div class="sky-window">
             <div class="sky-drift"></div>
+            <canvas class="sky-stars"></canvas>
             <div class="aurora-band aurora-band-a"></div>
             <div class="aurora-band aurora-band-b"></div>
             <div class="aurora-band aurora-band-c"></div>
         </div>
-        <div class="veil"></div>
     </div>
-    
+    <div class="veil" aria-hidden="true"></div>
+
     <div class="container">
         <main>
             <h1>
@@ -395,11 +430,88 @@
             </h1>
         </main>
     </div>
+
     <script>
         (function () {
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
             if (reduce.matches) return;
 
+            /* ---------------------------------------------------------
+               1. Gentle pointer parallax (desktop only)
+            --------------------------------------------------------- */
+            var targetX = 0, targetY = 0, curX = 0, curY = 0;
+            var rootStyle = document.documentElement.style;
+            window.addEventListener('pointermove', function (e) {
+                if (e.pointerType !== 'mouse') return;
+                targetX = (e.clientX / window.innerWidth - 0.5) * -18;
+                targetY = (e.clientY / window.innerHeight - 0.5) * -12;
+            }, { passive: true });
+            window.addEventListener('pointerleave', function () {
+                targetX = 0; targetY = 0;
+            });
+
+            function tickParallax() {
+                requestAnimationFrame(tickParallax);
+                curX += (targetX - curX) * 0.05;
+                curY += (targetY - curY) * 0.05;
+                if (Math.abs(curX) > 0.02 || Math.abs(curY) > 0.02) {
+                    rootStyle.setProperty('--px', curX.toFixed(2) + 'px');
+                    rootStyle.setProperty('--py', curY.toFixed(2) + 'px');
+                }
+            }
+            requestAnimationFrame(tickParallax);
+
+            /* ---------------------------------------------------------
+               2. Subtle zenith starlight twinkle inside .sky-window
+            --------------------------------------------------------- */
+            var starCanvas = document.querySelector('.sky-stars');
+            if (starCanvas && starCanvas.getContext) {
+                var sctx = starCanvas.getContext('2d');
+                var stars = [];
+                function initStars() {
+                    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    var w = starCanvas.clientWidth || window.innerWidth;
+                    var h = starCanvas.clientHeight || window.innerHeight;
+                    starCanvas.width = Math.max(1, Math.floor(w * dpr));
+                    starCanvas.height = Math.max(1, Math.floor(h * dpr));
+                    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    stars = [];
+                    var count = Math.min(55, Math.max(24, Math.floor(w / 26)));
+                    for (var i = 0; i < count; i++) {
+                        stars.push({
+                            x: Math.random() * w,
+                            y: Math.random() * h * 0.48,
+                            r: 0.55 + Math.random() * 1.1,
+                            phase: Math.random() * Math.PI * 2,
+                            speed: 0.4 + Math.random() * 1.1,
+                            tint: i % 5 === 0 ? 'rgba(180,255,244,' : 'rgba(240,246,255,'
+                        });
+                    }
+                }
+                initStars();
+                window.addEventListener('resize', initStars);
+
+                function drawStars(now) {
+                    requestAnimationFrame(drawStars);
+                    var w = starCanvas.clientWidth || window.innerWidth;
+                    var h = starCanvas.clientHeight || window.innerHeight;
+                    sctx.clearRect(0, 0, w, h);
+                    var t = now * 0.001;
+                    for (var i = 0; i < stars.length; i++) {
+                        var s = stars[i];
+                        var a = 0.14 + 0.52 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                        sctx.fillStyle = s.tint + a.toFixed(3) + ')';
+                        sctx.beginPath();
+                        sctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        sctx.fill();
+                    }
+                }
+                requestAnimationFrame(drawStars);
+            }
+
+            /* ---------------------------------------------------------
+               3. NOTHING dust dissolve particle canvas (aurora-tinted)
+            --------------------------------------------------------- */
             var solid = document.querySelector('.nothing-solid');
             var canvas = document.querySelector('.nothing-dust');
             if (!solid || !canvas || !canvas.getContext) return;
@@ -407,18 +519,26 @@
             var particles = [];
             var builtKey = '';
             var textPoint = { x: 0, y: 0 };
-            var sprite = document.createElement('canvas');
-            sprite.width = sprite.height = 16;
-            var sctx = sprite.getContext('2d');
-            var grad = sctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-            grad.addColorStop(0, 'rgba(255,255,255,1)');
-            grad.addColorStop(0.4, 'rgba(255,255,255,0.5)');
-            grad.addColorStop(1, 'rgba(255,255,255,0)');
-            sctx.fillStyle = grad;
-            sctx.fillRect(0, 0, 16, 16);
+
+            function makeSprite(inner, mid) {
+                var sp = document.createElement('canvas');
+                sp.width = sp.height = 16;
+                var c = sp.getContext('2d');
+                var g = c.createRadialGradient(8, 8, 0, 8, 8, 8);
+                g.addColorStop(0, inner);
+                g.addColorStop(0.42, mid);
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                c.fillStyle = g;
+                c.fillRect(0, 0, 16, 16);
+                return sp;
+            }
+            var sprites = [
+                makeSprite('rgba(255,255,255,1)', 'rgba(235,245,255,0.52)'),
+                makeSprite('rgba(210,255,248,1)', 'rgba(130,240,224,0.48)'),
+                makeSprite('rgba(238,220,255,1)', 'rgba(190,150,255,0.42)')
+            ];
 
             function fract(v) { return v - Math.floor(v); }
-
             function smooth(u) {
                 if (u <= 0) return 0;
                 if (u >= 1) return 1;
@@ -463,12 +583,14 @@
                     for (var x = 0; x < w; x += stride) {
                         if (data[(y * w + x) * 4 + 3] < 40) continue;
                         var i = next.length + 1;
+                        var n1 = fract(Math.sin(i * 127.1) * 43758.5);
                         next.push({
                             x: x / dpr,
                             y: y / dpr,
-                            n1: fract(Math.sin(i * 127.1) * 43758.5),
+                            n1: n1,
                             n2: fract(Math.sin(i * 269.5) * 24634.6),
-                            n3: fract(Math.sin(i * 419.2) * 12578.3)
+                            n3: fract(Math.sin(i * 419.2) * 12578.3),
+                            sp: n1 > 0.78 ? 1 : (n1 > 0.64 ? 2 : 0)
                         });
                     }
                 }
@@ -522,7 +644,7 @@
                     dx += Math.sin(k * 2.8 + p.n3 * 11) * 8 * k;
                     var size = (1.25 + p.n3 * 0.95) * (1 - k * 0.15);
                     ctx.globalAlpha = alpha * (0.72 + p.n2 * 0.28);
-                    ctx.drawImage(sprite, p.x + dx - size, p.y + dy - size, size * 2, size * 2);
+                    ctx.drawImage(sprites[p.sp], p.x + dx - size, p.y + dy - size, size * 2, size * 2);
                 }
                 ctx.globalAlpha = 1;
             }
@@ -536,6 +658,5 @@
             window.addEventListener('resize', function () { builtKey = ''; });
         }());
     </script>
-
 </body>
 </html>
