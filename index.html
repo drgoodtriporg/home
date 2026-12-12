@@ -14,9 +14,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="bg1.png">
     <link rel="preload" as="image" href="sky-mask.png">
+    <link rel="preload" as="image" href="sky-plate.png">
     <style>
         :root {
             --bg-url: url('bg1.png');
+            /* Photographic sky with the peaks painted out, same frame as bg1.png.
+               Drift layers must use this plate. bg1.png still contains the mountains,
+               and sliding it under the sky mask stamps ghost peaks into the sky. */
+            --sky-url: url('sky-plate.png');
             --mask-url: url('sky-mask.png');
             --px: 0px;
             --py: 0px;
@@ -41,17 +46,17 @@
 
         /* =========================================================
            SCENE STAGE & PARALLAX LAYERS
-           The mountain plate stays anchored while the masked sky
-           drifts, breathes, and shimmers with aurora light bands
-           and subtle zenith starlight.
+           The mountain plate stays anchored. The masked sky drifts,
+           breathes, and shimmers with aurora light bands and subtle
+           zenith starlight. Pointer parallax does not translate the
+           plate: a few pixels of stage movement reads as the ridge
+           itself moving. The outset keeps the resting crop.
         ========================================================= */
         .stage {
             position: fixed;
             inset: -18px;
             z-index: 1;
             overflow: hidden;
-            transform: translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 0);
-            will-change: transform;
         }
 
         .background-overlay {
@@ -80,8 +85,8 @@
         }
 
         .sky-drift,
-        .sky-window::before {
-            background-image: var(--bg-url);
+        .sky-sheen {
+            background-image: var(--sky-url);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -97,8 +102,7 @@
         }
 
         /* Out-of-phase luminance exposure so nacreous highlights breathe */
-        .sky-window::before {
-            content: '';
+        .sky-sheen {
             position: absolute;
             inset: -2%;
             z-index: 2;
@@ -408,6 +412,7 @@
         <div class="background-overlay"></div>
         <div class="sky-window">
             <div class="sky-drift"></div>
+            <div class="sky-sheen"></div>
             <canvas class="sky-stars"></canvas>
             <div class="aurora-band aurora-band-a"></div>
             <div class="aurora-band aurora-band-b"></div>
@@ -437,7 +442,11 @@
             if (reduce.matches) return;
 
             /* ---------------------------------------------------------
-               1. Gentle pointer parallax (desktop only)
+               1. Gentle pointer parallax for the words only.
+               The mountain plate is not translated. The sky's drift
+               is the CSS animation, masked to the ridge, and does
+               not follow the pointer — a pointer shift of the sky
+               plate would slide new sky against the fixed silhouette.
             --------------------------------------------------------- */
             var targetX = 0, targetY = 0, curX = 0, curY = 0;
             var rootStyle = document.documentElement.style;
