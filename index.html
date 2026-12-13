@@ -199,9 +199,10 @@
 
         /* =========================================================
            MIST SKIFF
-           A luminous boat on the valley cloud sea. It is an overlay,
-           so it never translates the mountain plate or the sky.
-           The words stay above it.
+           A small pearlescent boat veiled into the valley mist.
+           It is an overlay, so it never translates the mountain
+           plate or the sky. The words stay above it. The moving
+           tail is soft mist, never a ruled stroke.
         ========================================================= */
         .boat-wake {
             position: fixed;
@@ -218,14 +219,13 @@
             left: 0;
             top: 0;
             z-index: 4;
-            width: clamp(112px, 16vw, 184px);
+            width: clamp(78px, 8.8vw, 112px);
             pointer-events: none;
             opacity: 0;
             transform-origin: 50% 50%;
             will-change: transform;
-            filter:
-                drop-shadow(0 0 3px rgba(200, 255, 244, 0.9))
-                drop-shadow(0 0 9px rgba(186, 150, 255, 0.38));
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.28) 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 64%, rgba(0, 0, 0, 0.28) 100%);
         }
 
         .boat svg {
@@ -250,26 +250,48 @@
 
         @media (prefers-reduced-motion: no-preference) {
             .boat-sail {
-                animation: sail-breathe 7.6s ease-in-out infinite;
+                animation: sail-breathe 6.4s ease-in-out infinite;
             }
 
             .boat-sail-b {
-                animation-delay: -2.6s;
+                animation: sail-breathe 5.1s ease-in-out infinite;
+                animation-delay: -1.8s;
+            }
+
+            .boat-sheen {
+                animation: sail-breathe 3.6s ease-in-out infinite;
+                animation-delay: -0.7s;
             }
 
             .boat-lantern {
-                animation: lantern-pulse 3.4s ease-in-out infinite;
+                animation: lantern-pulse 2.8s ease-in-out infinite;
             }
+
+            .boat-glint {
+                animation: mist-glint 2.6s ease-in-out infinite;
+            }
+
+            .boat-glint-b { animation-duration: 3.3s; animation-delay: -1.2s; }
+            .boat-glint-c { animation-duration: 1.9s; animation-delay: -0.4s; }
+            .boat-glint-d { animation-duration: 4.2s; animation-delay: -2.1s; }
+            .boat-glint-e { animation-duration: 2.2s; animation-delay: -1.6s; }
+            .boat-glint-f { animation-duration: 3.7s; animation-delay: -0.9s; }
         }
 
         @keyframes sail-breathe {
-            0%, 100% { opacity: 0.78; }
-            50% { opacity: 1; }
+            0%, 100% { opacity: 0.42; }
+            50% { opacity: 0.92; }
         }
 
         @keyframes lantern-pulse {
-            0%, 100% { opacity: 0.72; }
+            0%, 100% { opacity: 0.35; }
             50% { opacity: 1; }
+        }
+
+        @keyframes mist-glint {
+            0%, 100% { opacity: 0.04; }
+            38% { opacity: 0.95; }
+            62% { opacity: 0.08; }
         }
 
         /* =========================================================
@@ -506,45 +528,57 @@
     <div class="boat" aria-hidden="true">
         <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
-                <linearGradient id="boat-hull" x1="28" y1="148" x2="338" y2="156" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#0c3340"/>
-                    <stop offset="22%" stop-color="#0f7a72"/>
-                    <stop offset="48%" stop-color="#5b458f"/>
-                    <stop offset="74%" stop-color="#e2a8b0"/>
-                    <stop offset="100%" stop-color="#ffe4b4"/>
+                <linearGradient id="boat-hull" x1="40" y1="130" x2="340" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7e98a6" stop-opacity="0.2"/>
+                    <stop offset="42%" stop-color="#aa96c0" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#d5cabb" stop-opacity="0.3"/>
                 </linearGradient>
-                <linearGradient id="boat-rim" x1="40" y1="140" x2="334" y2="156" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#9af6ea" stop-opacity="0.55"/>
-                    <stop offset="70%" stop-color="#ffffff" stop-opacity="0.9"/>
-                    <stop offset="100%" stop-color="#ffe7bc" stop-opacity="1"/>
+                <linearGradient id="boat-sail" x1="170" y1="18" x2="240" y2="140" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f4efe4" stop-opacity="0.08"/>
+                    <stop offset="36%" stop-color="#cbb6e4" stop-opacity="0.5"/>
+                    <stop offset="70%" stop-color="#b7e4da" stop-opacity="0.46"/>
+                    <stop offset="100%" stop-color="#f6efe4" stop-opacity="0.12"/>
                 </linearGradient>
-                <linearGradient id="boat-sail" x1="168" y1="14" x2="250" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#fff4d4" stop-opacity="0.35"/>
-                    <stop offset="32%" stop-color="#e4b6ff" stop-opacity="0.95"/>
-                    <stop offset="68%" stop-color="#7dffe6" stop-opacity="0.92"/>
-                    <stop offset="100%" stop-color="#fff6e6" stop-opacity="0.4"/>
-                </linearGradient>
-                <linearGradient id="boat-sail-b" x1="214" y1="78" x2="300" y2="150" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#ffe6c0" stop-opacity="0.2"/>
-                    <stop offset="55%" stop-color="#ffc49a" stop-opacity="0.78"/>
-                    <stop offset="100%" stop-color="#c8fff2" stop-opacity="0.25"/>
+                <linearGradient id="boat-sail-b" x1="200" y1="70" x2="300" y2="140" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e2c8" stop-opacity="0.05"/>
+                    <stop offset="50%" stop-color="#e4c2b4" stop-opacity="0.42"/>
+                    <stop offset="100%" stop-color="#c9ebe4" stop-opacity="0.1"/>
                 </linearGradient>
                 <radialGradient id="boat-lamp" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="40%" stop-color="#ffe4ae" stop-opacity="0.9"/>
-                    <stop offset="100%" stop-color="#ffd090" stop-opacity="0"/>
+                    <stop offset="0%" stop-color="#fff8ee" stop-opacity="0.95"/>
+                    <stop offset="45%" stop-color="#f0d8b4" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#f0d8b4" stop-opacity="0"/>
                 </radialGradient>
+                <filter id="boat-veil" x="-45%" y="-45%" width="190%" height="190%">
+                    <feGaussianBlur stdDeviation="14"/>
+                </filter>
+                <filter id="boat-soft" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3.4"/>
+                </filter>
+                <filter id="boat-bloom" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="2.2"/>
+                </filter>
             </defs>
-            <!-- Gondola hull: curled stern, long belly, needle bow. Deck sits on the viewBox center. -->
-            <path fill="url(#boat-hull)" stroke="url(#boat-rim)" stroke-width="1.6" stroke-linejoin="round" d="M58 126 C40 122, 36 112, 48 108 C58 104, 68 112, 70 122 L78 128 C140 118, 230 116, 300 128 C322 132, 336 136, 344 138 C326 148, 290 156, 236 156 C150 158, 90 150, 64 138 C56 132, 56 128, 58 126 Z"/>
-            <path fill="none" stroke="#fffaf2" stroke-opacity="0.8" stroke-width="1.25" stroke-linecap="round" d="M78 124 C140 114, 240 114, 318 128"/>
-            <path fill="none" stroke="#bffff4" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" d="M70 132 C140 146, 240 146, 312 134"/>
-            <path d="M156 126 L164 16" stroke="#f4fffb" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
-            <path class="boat-sail" fill="url(#boat-sail)" d="M160 124 C150 78, 162 36, 184 12 C230 36, 286 92, 312 122 C258 116, 196 124, 164 130 Z"/>
-            <path class="boat-sail boat-sail-b" fill="url(#boat-sail-b)" d="M176 122 C214 86, 262 74, 300 90 C268 104, 220 120, 186 128 Z"/>
-            <path d="M164 16 L188 22 L166 28 Z" fill="#fff6df" opacity="0.9"/>
-            <circle class="boat-lantern" cx="340" cy="136" r="7" fill="url(#boat-lamp)"/>
-            <circle cx="340" cy="136" r="1.8" fill="#ffffff"/>
+            <!-- Soft duplicate, so the edge dissolves like mist instead of a cutout. -->
+            <g filter="url(#boat-veil)" opacity="0.5">
+                <path fill="url(#boat-hull)" d="M58 126 C40 122, 36 112, 48 108 C58 104, 68 112, 70 122 L78 128 C140 118, 230 116, 300 128 C322 132, 336 136, 344 138 C326 148, 290 156, 236 156 C150 158, 90 150, 64 138 C56 132, 56 128, 58 126 Z"/>
+                <path fill="url(#boat-sail)" d="M160 124 C150 78, 162 36, 184 12 C230 36, 286 92, 312 122 C258 116, 196 124, 164 130 Z"/>
+            </g>
+            <g filter="url(#boat-soft)">
+                <path fill="url(#boat-hull)" d="M58 126 C40 122, 36 112, 48 108 C58 104, 68 112, 70 122 L78 128 C140 118, 230 116, 300 128 C322 132, 336 136, 344 138 C326 148, 290 156, 236 156 C150 158, 90 150, 64 138 C56 132, 56 128, 58 126 Z"/>
+                <path class="boat-sail" fill="url(#boat-sail)" d="M160 124 C150 78, 162 36, 184 12 C230 36, 286 92, 312 122 C258 116, 196 124, 164 130 Z"/>
+                <path class="boat-sail boat-sail-b" fill="url(#boat-sail-b)" d="M176 122 C214 86, 262 74, 300 90 C268 104, 220 120, 186 128 Z"/>
+                <path class="boat-sheen" fill="#f7f3ea" opacity="0.28" d="M188 108 C196 72, 214 48, 228 36 C214 64, 206 92, 204 118 Z"/>
+            </g>
+            <circle class="boat-lantern" cx="332" cy="134" r="9" fill="url(#boat-lamp)"/>
+            <g filter="url(#boat-bloom)">
+                <circle class="boat-glint" cx="214" cy="54" r="5.5" fill="#f4fbff" opacity="0.25"/>
+                <circle class="boat-glint boat-glint-b" cx="252" cy="84" r="4.2" fill="#f3e4ff" opacity="0.22"/>
+                <circle class="boat-glint boat-glint-c" cx="184" cy="92" r="3.6" fill="#e5fff6" opacity="0.22"/>
+                <circle class="boat-glint boat-glint-d" cx="300" cy="116" r="4" fill="#fff0dc" opacity="0.2"/>
+                <circle class="boat-glint boat-glint-e" cx="146" cy="126" r="3.2" fill="#eef7ff" opacity="0.18"/>
+                <circle class="boat-glint boat-glint-f" cx="230" cy="108" r="3.4" fill="#fff8ee" opacity="0.2"/>
+            </g>
         </svg>
     </div>
 
@@ -812,6 +846,24 @@
             var wake = document.querySelector('.boat-wake');
             if (!boatEl || !wake || !wake.getContext) return;
             var ctx = wake.getContext('2d', { alpha: true });
+            function mistPuff(inner, mid) {
+                var sp = document.createElement('canvas');
+                sp.width = sp.height = 48;
+                var c = sp.getContext('2d');
+                var g = c.createRadialGradient(24, 24, 0, 24, 24, 24);
+                g.addColorStop(0, inner);
+                g.addColorStop(0.42, mid);
+                g.addColorStop(1, 'rgba(255,255,255,0)');
+                c.fillStyle = g;
+                c.beginPath();
+                c.arc(24, 24, 24, 0, Math.PI * 2);
+                c.fill();
+                return sp;
+            }
+            var puffMist = mistPuff('rgba(214, 232, 228, 0.85)', 'rgba(168, 196, 204, 0.22)');
+            var puffViolet = mistPuff('rgba(226, 214, 240, 0.8)', 'rgba(186, 168, 214, 0.2)');
+            var puffWarm = mistPuff('rgba(246, 232, 214, 0.75)', 'rgba(214, 186, 164, 0.18)');
+            var puffSprites = [puffMist, puffViolet, puffWarm];
             var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
             var reduced = reduceQ.matches;
             if (reduceQ.addEventListener) {
@@ -1052,16 +1104,19 @@
                 while (trail.length && now - trail[0].t > life) trail.shift();
                 if (trail.length > 84) trail.splice(0, trail.length - 84);
 
-                if (!reduced && sp > 46 && now - lastMote > 42) {
+                var moteWait = sp > 28 ? 28 : 160;
+                if (!reduced && now - lastMote > moteWait) {
                     lastMote = now;
+                    var behind = sp > 28 ? 1 : 0;
+                    var spread = behind ? 14 : 18;
                     motes.push({
-                        x: boat.x - c * 16,
-                        y: boat.y - s * 8,
-                        vx: -c * (12 + Math.random() * 26) + (Math.random() - 0.5) * 10,
-                        vy: -s * 10 - 8 - Math.random() * 12,
+                        x: boat.x - c * behind * 12 + (Math.random() - 0.5) * spread,
+                        y: boat.y - s * behind * 6 + (Math.random() - 0.5) * spread * 0.45,
+                        vx: -c * (6 + Math.random() * 16) + (Math.random() - 0.5) * 8,
+                        vy: -s * 6 - 4 - Math.random() * 10,
                         t: now,
-                        life: 860 + Math.random() * 640,
-                        r: 0.7 + Math.random() * 1.5,
+                        life: 700 + Math.random() * 800,
+                        r: 0.55 + Math.random() * 1.35,
                         tint: moteTints[(Math.random() * moteTints.length) | 0]
                     });
                 }
@@ -1083,69 +1138,60 @@
                 }
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 ctx.clearRect(0, 0, c.vw, c.vh);
-                ctx.lineCap = 'round';
-                ctx.lineJoin = 'round';
 
                 var fy = (boat.y - c.oy) / c.dh;
                 var depth = clamp((fy - 0.67) / 0.22, 0, 1);
                 var depthScale = 0.84 + depth * 0.32;
-                var glow = (46 + Math.min(sp / maxSpeed, 1) * 26) * depthScale;
+                var rush = Math.min(1, sp / Math.max(1, maxSpeed));
+                var glow = (22 + rush * 12) * depthScale;
                 var pool = ctx.createRadialGradient(boat.x, boat.y, 0, boat.x, boat.y, glow);
-                pool.addColorStop(0, 'rgba(214, 255, 246, 0.38)');
-                pool.addColorStop(0.42, 'rgba(176, 146, 255, 0.14)');
-                pool.addColorStop(1, 'rgba(176, 146, 255, 0)');
+                pool.addColorStop(0, 'rgba(220, 232, 228, 0.16)');
+                pool.addColorStop(0.5, 'rgba(186, 176, 210, 0.06)');
+                pool.addColorStop(1, 'rgba(186, 176, 210, 0)');
                 ctx.fillStyle = pool;
                 ctx.beginPath();
-                ctx.ellipse(boat.x, boat.y + 7 * depthScale, glow * 1.65, glow * 0.4, 0, 0, Math.PI * 2);
+                ctx.ellipse(boat.x, boat.y + 5 * depthScale, glow * 1.45, glow * 0.36, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                if (trail.length > 1) {
-                    var passes = [
-                        { w: 18 * depthScale, gain: 0.34, rgb: '130, 255, 228' },
-                        { w: 6 * depthScale, gain: 0.78, rgb: '255, 236, 206' }
-                    ];
-                    for (var p = 0; p < passes.length; p++) {
-                        var pass = passes[p];
-                        for (var i = 1; i < trail.length; i++) {
-                            var t = i / (trail.length - 1);
-                            var fade = Math.pow(t, 1.15);
-                            ctx.beginPath();
-                            ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
-                            ctx.lineTo(trail[i].x, trail[i].y);
-                            ctx.strokeStyle = 'rgba(' + pass.rgb + ',' + (pass.gain * fade).toFixed(3) + ')';
-                            ctx.lineWidth = pass.w * (0.15 + 0.85 * fade);
-                            ctx.stroke();
-                        }
+                /* Soft puffs along the path. No strokes: a ruled line
+                   reads as a drawn tail, and the mist should not. */
+                for (var i = 0; i < trail.length; i++) {
+                    var t = trail.length < 2 ? 1 : i / (trail.length - 1);
+                    var p = trail[i];
+                    var nxt = trail[Math.min(trail.length - 1, i + 1)];
+                    var prv = trail[Math.max(0, i - 1)];
+                    var dx = nxt.x - prv.x;
+                    var dy = nxt.y - prv.y;
+                    var len = Math.hypot(dx, dy) || 1;
+                    var nx = -dy / len;
+                    var ny = dx / len;
+                    var wave = reduced ? 0 : Math.sin(now * 0.0028 + i * 0.9) * (5 + (1 - t) * 9) * depthScale;
+                    var lift = reduced ? 0 : Math.cos(now * 0.0022 + i * 1.15) * 4.5 * depthScale;
+                    var x = p.x + nx * wave;
+                    var y = p.y + ny * wave * 0.65 + lift;
+                    var fade = Math.pow(t, 0.8);
+                    var size = (6 + fade * 11) * depthScale;
+                    ctx.globalAlpha = 0.16 + fade * 0.42;
+                    ctx.drawImage(puffSprites[i % 3], x - size, y - size, size * 2, size * 2);
+                    if (!reduced && i % 2 === 0) {
+                        var tw = Math.sin(now * 0.006 + i * 1.7) * 0.5 + 0.5;
+                        var speck = (2.4 + tw * 3.4) * depthScale;
+                        var sx = x + nx * (3 + tw * 6);
+                        var sy = y - 2 - tw * 5;
+                        ctx.globalAlpha = fade * (0.28 + tw * 0.55);
+                        ctx.drawImage(puffSprites[(i + 1) % 3], sx - speck, sy - speck, speck * 2, speck * 2);
                     }
                 }
-
-                if (sp > 24) {
-                    var rush = Math.min(1, sp / maxSpeed);
-                    var hx = Math.cos(boat.heading);
-                    var hy = Math.sin(boat.heading);
-                    var px = -hy;
-                    var py = hx * 0.42;
-                    var sternX = boat.x - hx * 16 * depthScale;
-                    var sternY = boat.y - hy * 7 * depthScale;
-                    var reach = (22 + rush * 64) * depthScale;
-                    ctx.lineWidth = 1.3;
-                    ctx.strokeStyle = 'rgba(210, 255, 244,' + (0.22 + rush * 0.35).toFixed(3) + ')';
-                    ctx.beginPath();
-                    ctx.moveTo(sternX, sternY);
-                    ctx.lineTo(sternX - hx * reach + px * reach * 0.45, sternY - hy * reach * 0.45 + py * reach * 0.45);
-                    ctx.moveTo(sternX, sternY);
-                    ctx.lineTo(sternX - hx * reach - px * reach * 0.45, sternY - hy * reach * 0.45 - py * reach * 0.45);
-                    ctx.stroke();
-                }
+                ctx.globalAlpha = 1;
                 for (var k = 0; k < motes.length; k++) {
                     var mote = motes[k];
                     var mu = (now - mote.t) / mote.life;
                     if (mu < 0 || mu > 1) continue;
-                    ctx.fillStyle = 'rgba(' + mote.tint + ',' + ((1 - mu) * 0.75).toFixed(3) + ')';
-                    ctx.beginPath();
-                    ctx.arc(mote.x, mote.y, mote.r * (1 - mu * 0.4), 0, Math.PI * 2);
-                    ctx.fill();
+                    var mr = mote.r * (1.4 + (1 - mu)) * 3.2;
+                    ctx.globalAlpha = (1 - mu) * 0.55;
+                    ctx.drawImage(puffSprites[k % 3], mote.x - mr, mote.y - mr, mr * 2, mr * 2);
                 }
+                ctx.globalAlpha = 1;
 
                 var bob = 0, roll = 0;
                 if (!reduced) {
@@ -1155,7 +1201,7 @@
                 }
                 var tilt = Math.sin(boat.heading) * 0.28 + roll;
                 var deg = tilt * 180 / Math.PI;
-                boatEl.style.opacity = (0.9 + depth * 0.1).toFixed(3);
+                boatEl.style.opacity = (0.7 + depth * 0.08).toFixed(3);
                 boatEl.style.transform =
                     'translate3d(' + boat.x.toFixed(2) + 'px,' + (boat.y + bob).toFixed(2) + 'px,0) ' +
                     'translate(-50%,-50%) rotate(' + deg.toFixed(2) + 'deg) scale(' +
