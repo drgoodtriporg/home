@@ -534,10 +534,10 @@
                     <stop offset="100%" stop-color="#d5cabb" stop-opacity="0.3"/>
                 </linearGradient>
                 <linearGradient id="boat-sail" x1="170" y1="18" x2="240" y2="140" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f4efe4" stop-opacity="0.08"/>
-                    <stop offset="36%" stop-color="#cbb6e4" stop-opacity="0.5"/>
-                    <stop offset="70%" stop-color="#b7e4da" stop-opacity="0.46"/>
-                    <stop offset="100%" stop-color="#f6efe4" stop-opacity="0.12"/>
+                    <stop offset="0%" stop-color="#f4efe4" stop-opacity="0.12"/>
+                    <stop offset="36%" stop-color="#cbb6e4" stop-opacity="0.62"/>
+                    <stop offset="70%" stop-color="#b7e4da" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#f6efe4" stop-opacity="0.16"/>
                 </linearGradient>
                 <linearGradient id="boat-sail-b" x1="200" y1="70" x2="300" y2="140" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#f0e2c8" stop-opacity="0.05"/>
@@ -559,6 +559,11 @@
                     <feGaussianBlur stdDeviation="2.2"/>
                 </filter>
             </defs>
+            <!-- A soft night-colored body, so the pale shell still reads on bright sky. -->
+            <g filter="url(#boat-veil)" opacity="0.55">
+                <path fill="#1a2436" d="M58 126 C40 122, 36 112, 48 108 C58 104, 68 112, 70 122 L78 128 C140 118, 230 116, 300 128 C322 132, 336 136, 344 138 C326 148, 290 156, 236 156 C150 158, 90 150, 64 138 C56 132, 56 128, 58 126 Z"/>
+                <path fill="#2a3350" d="M160 124 C150 78, 162 36, 184 12 C230 36, 286 92, 312 122 C258 116, 196 124, 164 130 Z"/>
+            </g>
             <!-- Soft duplicate, so the edge dissolves like mist instead of a cutout. -->
             <g filter="url(#boat-veil)" opacity="0.5">
                 <path fill="url(#boat-hull)" d="M58 126 C40 122, 36 112, 48 108 C58 104, 68 112, 70 122 L78 128 C140 118, 230 116, 300 128 C322 132, 336 136, 344 138 C326 148, 290 156, 236 156 C150 158, 90 150, 64 138 C56 132, 56 128, 58 126 Z"/>
@@ -584,7 +589,7 @@
 
     <div class="container">
         <main>
-            <p class="sr-only">A luminous boat waits in the valley mist. Steer it with the arrow keys or W, A, S, and D. Press and hold anywhere and it sails toward your finger, carrying its momentum so it cruises.</p>
+            <p class="sr-only">A luminous boat rests over the scene. Steer it with the arrow keys or W, A, S, and D. Press and hold anywhere and it sails toward your finger, carrying its momentum so it cruises across the whole page.</p>
             <h1>
                 <span class="line-1">anything</span>
                 <span class="line-2">everything</span>
@@ -832,8 +837,8 @@
     <script>
         /* ---------------------------------------------------------
            Mist skiff.
-           "Inside" is the valley cloud sea of this still plate.
-           The boat is its own overlay. It does not translate the
+           The boat may cruise the whole visible page: sky, peaks,
+           and valley. It stays on screen. It does not translate the
            mountain plate, the stage, or the sky, so the ridge stays
            put and no ghost peaks are dragged across the mask.
            Steering has momentum and a keel: the hull arcs and coasts
@@ -873,13 +878,6 @@
                 });
             }
 
-            /* Valley mist in bg1.png image space. The right-hand rect is
-               the bright cloud sea; the lower rect is the valley fog,
-               including the band a portrait crop still shows. */
-            var SEAS = [
-                { x0: 0.54, y0: 0.675, x1: 0.955, y1: 0.84 },
-                { x0: 0.30, y0: 0.815, x1: 0.78, y1: 0.935 }
-            ];
             var plateW = 1344, plateH = 756;
             var probe = new Image();
             probe.onload = function () {
@@ -921,37 +919,19 @@
             function imgToView(fx, fy, c) {
                 return { x: c.ox + fx * c.dw, y: c.oy + fy * c.dh };
             }
-            function seaRects(c) {
-                var width = boatEl.offsetWidth || 120;
-                var padX = Math.max(20, width * 0.4);
-                var padY = Math.max(14, width * 0.2);
-                var bounds = {
-                    x0: padX, y0: padY,
-                    x1: Math.max(padX + 48, c.vw - padX),
-                    y1: Math.max(padY + 36, c.vh - padY)
+            /* One field: the whole viewport, inset by half the boat
+               so the hull stays on screen and can still reach the edges. */
+            function pageRect(c) {
+                var width = boatEl.offsetWidth || 100;
+                var height = boatEl.offsetHeight || width * 0.67;
+                var padX = Math.max(10, width * 0.5 + 14);
+                var padY = Math.max(10, height * 0.5 + 14);
+                return {
+                    x0: padX,
+                    y0: padY,
+                    x1: Math.max(padX + 24, c.vw - padX),
+                    y1: Math.max(padY + 24, c.vh - padY)
                 };
-                var rects = [];
-                for (var i = 0; i < SEAS.length; i++) {
-                    var s = SEAS[i];
-                    var a = imgToView(s.x0, s.y0, c);
-                    var b = imgToView(s.x1, s.y1, c);
-                    var r = {
-                        x0: Math.max(bounds.x0, Math.min(a.x, b.x)),
-                        y0: Math.max(bounds.y0, Math.min(a.y, b.y)),
-                        x1: Math.min(bounds.x1, Math.max(a.x, b.x)),
-                        y1: Math.min(bounds.y1, Math.max(a.y, b.y))
-                    };
-                    if (r.x1 - r.x0 >= 48 && r.y1 - r.y0 >= 32) rects.push(r);
-                }
-                if (!rects.length) {
-                    rects.push({
-                        x0: bounds.x0,
-                        y0: Math.max(bounds.y0, c.vh * 0.7),
-                        x1: bounds.x1,
-                        y1: Math.max(bounds.y0 + 40, c.vh * 0.9)
-                    });
-                }
-                return rects;
             }
             function nearest(x, y, rects) {
                 var best = null, bestD = Infinity;
@@ -971,26 +951,21 @@
                 }
                 return false;
             }
-            function largest(rects) {
-                var best = rects[0], area = -1;
-                for (var i = 0; i < rects.length; i++) {
-                    var a = (rects[i].x1 - rects[i].x0) * (rects[i].y1 - rects[i].y0);
-                    if (a > area) { area = a; best = rects[i]; }
-                }
-                return best;
-            }
             function tune(rects) {
                 var span = 0;
                 for (var i = 0; i < rects.length; i++) {
-                    span = Math.max(span, rects[i].x1 - rects[i].x0);
+                    span = Math.max(span, rects[i].x1 - rects[i].x0, rects[i].y1 - rects[i].y0);
                 }
-                maxSpeed = Math.max(110, span / 3.4);
+                maxSpeed = Math.max(120, span / 4.6);
             }
             function place(c, rects) {
                 var prefer = imgToView(0.73, 0.752, c);
                 if (!inside(prefer.x, prefer.y, rects)) {
-                    var home = largest(rects);
-                    prefer = { x: (home.x0 + home.x1) / 2, y: (home.y0 + home.y1) / 2 };
+                    var home = rects[0];
+                    prefer = {
+                        x: (home.x0 + home.x1) / 2,
+                        y: home.y0 + (home.y1 - home.y0) * 0.78
+                    };
                 }
                 boat.x = prefer.x;
                 boat.y = prefer.y;
@@ -1249,7 +1224,7 @@
             window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
             coverNow = cover();
-            var rects0 = seaRects(coverNow);
+            var rects0 = [pageRect(coverNow)];
             tune(rects0);
             place(coverNow, rects0);
             paint(performance.now(), coverNow, 0);
@@ -1261,7 +1236,7 @@
                 var next = cover();
                 remap(coverNow, next);
                 coverNow = next;
-                var rects = seaRects(coverNow);
+                var rects = [pageRect(coverNow)];
                 tune(rects);
                 var frameDt = Math.min(0.1, Math.max(0, (now - last) / 1000));
                 last = now;
