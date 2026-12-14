@@ -852,6 +852,7 @@
            not translate the mountain plate, the stage, or the sky,
            so the ridge stays put and no ghost peaks are dragged
            across the mask. A soft rainbow follows behind the hull.
+           The wake is loose colored mist, not a dotted line.
            Steering has momentum and a keel: the hull arcs and coasts
            instead of sticking to the pointer. Ambient bob, sail
            shimmer, and mist-sparks stay off when the visitor
@@ -897,16 +898,18 @@
                 c.fill();
                 return sp;
             }
-            var puffMist = mistPuff('rgba(214, 232, 228, 0.85)', 'rgba(168, 196, 204, 0.22)');
-            var puffViolet = mistPuff('rgba(226, 214, 240, 0.8)', 'rgba(186, 168, 214, 0.2)');
-            var puffWarm = mistPuff('rgba(246, 232, 214, 0.75)', 'rgba(214, 186, 164, 0.18)');
-            var puffSprites = [puffMist, puffViolet, puffWarm];
             var rainbowHues = [332, 12, 42, 128, 168, 198, 262];
             var rainbowSprites = [];
+            var trailSprites = [];
             for (var hue = 0; hue < rainbowHues.length; hue++) {
                 rainbowSprites.push(mistPuff(
                     'hsla(' + rainbowHues[hue] + ', 92%, 62%, 0.95)',
                     'hsla(' + rainbowHues[hue] + ', 88%, 58%, 0.38)'
+                ));
+                /* Saturated cores, not pale white, so a low alpha still reads as color. */
+                trailSprites.push(mistPuff(
+                    'hsla(' + rainbowHues[hue] + ', 94%, 58%, 0.82)',
+                    'hsla(' + rainbowHues[hue] + ', 90%, 50%, 0.26)'
                 ));
             }
             var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -914,7 +917,7 @@
             if (reduceQ.addEventListener) {
                 reduceQ.addEventListener('change', function () {
                     reduced = reduceQ.matches;
-                    if (reduced) motes.length = 0;
+                    if (reduced) sparks.length = 0;
                 });
             }
 
@@ -934,14 +937,13 @@
             };
             var held = {};
             var pointer = { on: false, id: null, x: 0, y: 0 };
-            var trail = [];
-            var motes = [];
-            var moteTints = ['186,255,236', '214,170,255', '255,214,160', '255,255,255'];
+            var sparks = [];
+            var sparkTravel = 0;
+            var sparkNeed = 24;
             var coverNow = null;
             var canvasKey = '';
             var maxSpeed = 220;
             var forwardDrag = 1.35;
-            var lastMote = 0;
 
             function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
             function wrap(a) {
@@ -1023,9 +1025,11 @@
                 boat.y = next.oy + fy * next.dh;
                 boat.vx *= sx;
                 boat.vy *= sy;
-                for (var i = 0; i < trail.length; i++) {
-                    trail[i].x = next.ox + ((trail[i].x - prev.ox) / prev.dw) * next.dw;
-                    trail[i].y = next.oy + ((trail[i].y - prev.oy) / prev.dh) * next.dh;
+                for (var i = 0; i < sparks.length; i++) {
+                    sparks[i].x = next.ox + ((sparks[i].x - prev.ox) / prev.dw) * next.dw;
+                    sparks[i].y = next.oy + ((sparks[i].y - prev.oy) / prev.dh) * next.dh;
+                    sparks[i].vx *= sx;
+                    sparks[i].vy *= sy;
                 }
             }
             function inputVector(rects) {
@@ -1108,42 +1112,49 @@
                 if (cosH > 0.22) boat.facing = 1;
                 else if (cosH < -0.22) boat.facing = -1;
 
-                if (sp > 16) {
-                    var last = trail.length ? trail[trail.length - 1] : null;
-                    if (!last || Math.hypot(boat.x - last.x, boat.y - last.y) > 5) {
-                        trail.push({ x: boat.x, y: boat.y, t: now });
+                if (sp > 14) {
+                    sparkTravel += sp * dt;
+                    var seeded = 0;
+                    while (sparkTravel >= sparkNeed && seeded < 3) {
+                        sparkTravel -= sparkNeed;
+                        sparkNeed = reduced ? (26 + Math.random() * 24) : (7 + Math.random() * 20);
+                        seeded++;
+                        if (Math.random() < 0.08) continue;
+                        var quiet = reduced;
+                        var glitter = Math.random() < 0.46;
+                        var lateral = (Math.random() - 0.5) * (glitter ? 18 + Math.random() * 36 : 26 + Math.random() * 58);
+                        var back = 2 + Math.random() * 28;
+                        var drift = quiet ? 0 : (8 + Math.random() * 26);
+                        var slip = quiet ? 0 : (Math.random() - 0.5) * 28;
+                        sparks.push({
+                            x: boat.x - c * back - s * lateral,
+                            y: boat.y - s * back + c * lateral * 0.72,
+                            vx: quiet ? 0 : (-c * drift * 0.22 - s * slip * 0.25 + (Math.random() - 0.5) * 18),
+                            vy: quiet ? 0 : (-s * drift * 0.22 + c * slip * 0.25 + (Math.random() - 0.5) * 18),
+                            t: now,
+                            life: quiet ? (260 + Math.random() * 180) : (1400 + Math.random() * 1600),
+                            r: glitter ? (3.2 + Math.random() * 4.2) : (11 + Math.random() * 16),
+                            hue: (Math.random() * trailSprites.length) | 0,
+                            phase: Math.random() * Math.PI * 2,
+                            wobble: 0.45 + Math.random() * 1.8,
+                            glitter: glitter
+                        });
+                        if (!quiet && Math.random() < 0.4) sparkNeed *= 0.55;
                     }
-                }
-                var life = reduced ? 380 : 1560;
-                while (trail.length && now - trail[0].t > life) trail.shift();
-                if (trail.length > 84) trail.splice(0, trail.length - 84);
-
-                var moteWait = sp > 28 ? 28 : 160;
-                if (!reduced && now - lastMote > moteWait) {
-                    lastMote = now;
-                    var behind = sp > 28 ? 1 : 0;
-                    var spread = behind ? 14 : 18;
-                    motes.push({
-                        x: boat.x - c * behind * 12 + (Math.random() - 0.5) * spread,
-                        y: boat.y - s * behind * 6 + (Math.random() - 0.5) * spread * 0.45,
-                        vx: -c * (6 + Math.random() * 16) + (Math.random() - 0.5) * 8,
-                        vy: -s * 6 - 4 - Math.random() * 10,
-                        t: now,
-                        life: 700 + Math.random() * 800,
-                        r: 0.55 + Math.random() * 1.35,
-                        tint: moteTints[(Math.random() * moteTints.length) | 0]
-                    });
                 }
                 var spanX = rects[0].x1 - rects[0].x0;
                 var spanY = rects[0].y1 - rects[0].y0;
-                for (var j = motes.length - 1; j >= 0; j--) {
-                    var m = motes[j];
-                    if (now - m.t >= m.life) { motes.splice(j, 1); continue; }
+                for (var j = sparks.length - 1; j >= 0; j--) {
+                    var m = sparks[j];
+                    if (now - m.t >= m.life) { sparks.splice(j, 1); continue; }
                     m.x += m.vx * dt;
                     m.y += m.vy * dt;
+                    m.vx *= Math.exp(-0.55 * dt);
+                    m.vy *= Math.exp(-0.55 * dt);
                     m.x = rects[0].x0 + wrapAxis(m.x - rects[0].x0, spanX);
                     m.y = rects[0].y0 + wrapAxis(m.y - rects[0].y0, spanY);
                 }
+                if (sparks.length > 72) sparks.splice(0, sparks.length - 72);
                 return sp;
             }
             function paint(now, c, sp) {
@@ -1207,45 +1218,20 @@
                 }
                 ctx.globalAlpha = 1;
 
-                /* Soft puffs along the path. No strokes: a ruled line
-                   reads as a drawn tail, and the mist should not. */
-                for (var i = 0; i < trail.length; i++) {
-                    var t = trail.length < 2 ? 1 : i / (trail.length - 1);
-                    var p = trail[i];
-                    var nxt = trail[Math.min(trail.length - 1, i + 1)];
-                    var prv = trail[Math.max(0, i - 1)];
-                    var dx = nxt.x - prv.x;
-                    var dy = nxt.y - prv.y;
-                    if (Math.abs(dx) > c.vw * 0.45) dx = 0;
-                    if (Math.abs(dy) > c.vh * 0.45) dy = 0;
-                    var len = Math.hypot(dx, dy) || 1;
-                    var nx = -dy / len;
-                    var ny = dx / len;
-                    var wave = reduced ? 0 : Math.sin(now * 0.0028 + i * 0.9) * (5 + (1 - t) * 9) * depthScale;
-                    var lift = reduced ? 0 : Math.cos(now * 0.0022 + i * 1.15) * 4.5 * depthScale;
-                    var x = p.x + nx * wave;
-                    var y = p.y + ny * wave * 0.65 + lift;
-                    var fade = Math.pow(t, 0.8);
-                    var size = (6 + fade * 11) * depthScale;
-                    ctx.globalAlpha = 0.16 + fade * 0.42;
-                    blit(puffSprites[i % 3], x, y, size);
-                    if (!reduced && i % 2 === 0) {
-                        var tw = Math.sin(now * 0.006 + i * 1.7) * 0.5 + 0.5;
-                        var speck = (2.4 + tw * 3.4) * depthScale;
-                        var sx = x + nx * (3 + tw * 6);
-                        var sy = y - 2 - tw * 5;
-                        ctx.globalAlpha = fade * (0.28 + tw * 0.55);
-                        blit(puffSprites[(i + 1) % 3], sx, sy, speck);
-                    }
-                }
-                ctx.globalAlpha = 1;
-                for (var k = 0; k < motes.length; k++) {
-                    var mote = motes[k];
-                    var mu = (now - mote.t) / mote.life;
-                    if (mu < 0 || mu > 1) continue;
-                    var mr = mote.r * (1.4 + (1 - mu)) * 3.2;
-                    ctx.globalAlpha = (1 - mu) * 0.55;
-                    blit(puffSprites[k % 3], mote.x, mote.y, mr);
+                /* Each spark is its own bit of mist: uneven size, hue,
+                   and drift. Nothing is stroked between them, so a
+                   wrap cannot draw a line across the page. */
+                for (var k = 0; k < sparks.length; k++) {
+                    var spark = sparks[k];
+                    var age = (now - spark.t) / spark.life;
+                    if (age <= 0 || age >= 1) continue;
+                    var fade = Math.pow(1 - age, 1.25);
+                    var wander = reduced ? 0 : Math.sin(now * 0.0011 * spark.wobble + spark.phase) * (4 + fade * 11);
+                    var x = spark.x + Math.cos(spark.phase) * wander;
+                    var y = spark.y + Math.sin(spark.phase) * wander * 0.62;
+                    var size = spark.r * (0.78 + fade * 0.35) * depthScale;
+                    ctx.globalAlpha = fade * (spark.glitter ? 0.46 : 0.3);
+                    blit(trailSprites[spark.hue], x, y, size);
                 }
                 ctx.globalAlpha = 1;
 
