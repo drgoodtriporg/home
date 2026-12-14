@@ -129,36 +129,45 @@
             mix-blend-mode: screen;
         }
 
-        /* Ethereal curtains of aurora light sweeping behind the peaks */
+        /* Wide sky curtains. They stay in the upper sky and drift
+           sideways, so they read as aurora sheets rather than beams
+           shining down from the top. */
         .aurora-band {
             position: absolute;
-            top: -12%;
-            left: 0;
-            height: 76%;
-            width: 34%;
+            left: -12%;
             z-index: 4;
             border-radius: 50%;
-            filter: blur(22px);
-            mix-blend-mode: plus-lighter;
+            filter: blur(36px);
+            mix-blend-mode: screen;
             pointer-events: none;
             will-change: transform, opacity;
         }
 
         .aurora-band-a {
-            background: radial-gradient(ellipse at 50% 42%, rgba(120, 255, 224, 0.72), rgba(16, 212, 178, 0.36) 44%, transparent 72%);
-            animation: aurora-band 11s ease-in-out infinite;
+            top: 1%;
+            height: 26%;
+            width: 92%;
+            background: radial-gradient(ellipse 100% 62% at 50% 72%, rgba(64, 230, 168, 0.72), rgba(36, 168, 150, 0.28) 46%, transparent 74%);
+            animation: aurora-curtain 18s ease-in-out infinite;
         }
 
         .aurora-band-b {
-            background: radial-gradient(ellipse at 50% 48%, rgba(208, 148, 255, 0.62), rgba(122, 68, 224, 0.30) 46%, transparent 74%);
-            animation: aurora-band 14.5s ease-in-out infinite reverse;
-            animation-delay: -4.2s;
+            top: 6%;
+            height: 22%;
+            width: 100%;
+            background: radial-gradient(ellipse 110% 70% at 46% 58%, rgba(214, 96, 214, 0.58), rgba(120, 72, 196, 0.2) 50%, transparent 76%);
+            animation: aurora-curtain 22s ease-in-out infinite reverse;
+            animation-delay: -7s;
         }
 
         .aurora-band-c {
-            background: radial-gradient(ellipse at 50% 44%, rgba(255, 224, 152, 0.58), rgba(240, 152, 82, 0.24) 44%, transparent 72%);
-            animation: aurora-band 12.5s ease-in-out infinite;
-            animation-delay: -6.8s;
+            top: 0;
+            left: 8%;
+            height: 18%;
+            width: 78%;
+            background: radial-gradient(ellipse 120% 80% at 54% 78%, rgba(255, 176, 132, 0.5), rgba(255, 120, 150, 0.16) 48%, transparent 76%);
+            animation: aurora-curtain 20s ease-in-out infinite;
+            animation-delay: -11s;
         }
 
         @keyframes aurora-drift {
@@ -168,11 +177,11 @@
             }
             35% {
                 transform: scale(1.08) translate3d(3.2%, -1.4%, 0);
-                filter: saturate(1.28) brightness(1.1);
+                filter: saturate(1.48) brightness(1.06);
             }
             68% {
                 transform: scale(1.04) translate3d(-2.8%, 0.9%, 0);
-                filter: saturate(1.16) brightness(1.04);
+                filter: saturate(1.28) brightness(1.03);
             }
         }
 
@@ -181,9 +190,9 @@
             50%      { transform: scale(1.10) translate3d(-3.4%, 0.5%, 0); opacity: 0.68; }
         }
 
-        @keyframes aurora-band {
-            0%, 100% { transform: translate3d(-35%, 0, 0) scaleY(1.05) skewX(-6deg); opacity: 0.35; }
-            50%      { transform: translate3d(260%, -3%, 0) scaleY(1.15) skewX(6deg); opacity: 0.72; }
+        @keyframes aurora-curtain {
+            0%, 100% { transform: translate3d(-4%, 0, 0) scaleX(1) scaleY(1); opacity: 0.62; }
+            50%      { transform: translate3d(7%, 1.5%, 0) scaleX(1.06) scaleY(1.08); opacity: 0.92; }
         }
 
         /* Cinematic atmospheric vignette for effortless typography legibility */
@@ -589,7 +598,7 @@
 
     <div class="container">
         <main>
-            <p class="sr-only">A luminous boat rests over the scene. Steer it with the arrow keys or W, A, S, and D. Press and hold anywhere and it sails toward your finger, carrying its momentum so it cruises across the whole page.</p>
+            <p class="sr-only">A luminous boat rests over the scene. Steer it with the arrow keys or W, A, S, and D. Press and hold anywhere and it sails toward your finger, carrying its momentum so it cruises across the whole page. When it leaves one edge, it comes back in from the opposite edge.</p>
             <h1>
                 <span class="line-1">anything</span>
                 <span class="line-2">everything</span>
@@ -837,10 +846,12 @@
     <script>
         /* ---------------------------------------------------------
            Mist skiff.
-           The boat may cruise the whole visible page: sky, peaks,
-           and valley. It stays on screen. It does not translate the
-           mountain plate, the stage, or the sky, so the ridge stays
-           put and no ghost peaks are dragged across the mask.
+           The boat may cruise the whole visible page. Leaving an
+           edge brings the hull back in from the opposite edge, and
+           while it is crossing, both pieces stay visible. It does
+           not translate the mountain plate, the stage, or the sky,
+           so the ridge stays put and no ghost peaks are dragged
+           across the mask. A soft rainbow follows behind the hull.
            Steering has momentum and a keel: the hull arcs and coasts
            instead of sticking to the pointer. Ambient bob, sail
            shimmer, and mist-sparks stay off when the visitor
@@ -850,6 +861,27 @@
             var boatEl = document.querySelector('.boat');
             var wake = document.querySelector('.boat-wake');
             if (!boatEl || !wake || !wake.getContext) return;
+            var boatEls = [boatEl];
+            for (var ghost = 1; ghost < 4; ghost++) {
+                var clone = boatEl.cloneNode(true);
+                var svg = clone.querySelector('svg');
+                if (svg) {
+                    var labeled = svg.querySelectorAll('[id]');
+                    var idMap = {};
+                    for (var n = 0; n < labeled.length; n++) {
+                        idMap[labeled[n].id] = labeled[n].id + '-w' + ghost;
+                        labeled[n].id = idMap[labeled[n].id] || labeled[n].id;
+                    }
+                    var markup = svg.innerHTML;
+                    for (var oldId in idMap) {
+                        if (!Object.prototype.hasOwnProperty.call(idMap, oldId)) continue;
+                        markup = markup.split('url(#' + oldId + ')').join('url(#' + idMap[oldId] + ')');
+                    }
+                    svg.innerHTML = markup;
+                }
+                boatEl.parentNode.appendChild(clone);
+                boatEls.push(clone);
+            }
             var ctx = wake.getContext('2d', { alpha: true });
             function mistPuff(inner, mid) {
                 var sp = document.createElement('canvas');
@@ -869,6 +901,14 @@
             var puffViolet = mistPuff('rgba(226, 214, 240, 0.8)', 'rgba(186, 168, 214, 0.2)');
             var puffWarm = mistPuff('rgba(246, 232, 214, 0.75)', 'rgba(214, 186, 164, 0.18)');
             var puffSprites = [puffMist, puffViolet, puffWarm];
+            var rainbowHues = [332, 12, 42, 128, 168, 198, 262];
+            var rainbowSprites = [];
+            for (var hue = 0; hue < rainbowHues.length; hue++) {
+                rainbowSprites.push(mistPuff(
+                    'hsla(' + rainbowHues[hue] + ', 92%, 62%, 0.95)',
+                    'hsla(' + rainbowHues[hue] + ', 88%, 58%, 0.38)'
+                ));
+            }
             var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
             var reduced = reduceQ.matches;
             if (reduceQ.addEventListener) {
@@ -919,19 +959,16 @@
             function imgToView(fx, fy, c) {
                 return { x: c.ox + fx * c.dw, y: c.oy + fy * c.dh };
             }
-            /* One field: the whole viewport, inset by half the boat
-               so the hull stays on screen and can still reach the edges. */
+            /* The whole viewport is the field. The hull may cross an
+               edge; the part that leaves comes back on the other side. */
             function pageRect(c) {
-                var width = boatEl.offsetWidth || 100;
-                var height = boatEl.offsetHeight || width * 0.67;
-                var padX = Math.max(10, width * 0.5 + 14);
-                var padY = Math.max(10, height * 0.5 + 14);
-                return {
-                    x0: padX,
-                    y0: padY,
-                    x1: Math.max(padX + 24, c.vw - padX),
-                    y1: Math.max(padY + 24, c.vh - padY)
-                };
+                return { x0: 0, y0: 0, x1: c.vw, y1: c.vh };
+            }
+            function wrapAxis(v, size) {
+                if (!(size > 0)) return 0;
+                v %= size;
+                if (v < 0) v += size;
+                return v;
             }
             function nearest(x, y, rects) {
                 var best = null, bestD = Infinity;
@@ -1015,20 +1052,22 @@
                 return { x: ix, y: iy, mag: mag };
             }
             function keepInSea(rects) {
-                if (inside(boat.x, boat.y, rects)) return;
-                var p = nearest(boat.x, boat.y, rects);
-                var ox = boat.x - p.x;
-                var oy = boat.y - p.y;
-                var m2 = ox * ox + oy * oy;
-                if (m2 > 0.0001) {
-                    var dot = boat.vx * ox + boat.vy * oy;
-                    if (dot > 0) {
-                        boat.vx -= ox * (dot / m2);
-                        boat.vy -= oy * (dot / m2);
-                    }
+                var r = rects[0];
+                boat.x = r.x0 + wrapAxis(boat.x - r.x0, r.x1 - r.x0);
+                boat.y = r.y0 + wrapAxis(boat.y - r.y0, r.y1 - r.y0);
+            }
+            function edgeSpots(x, y, margin, vw, vh) {
+                var xs = [x];
+                var ys = [y];
+                if (x < margin) xs.push(x + vw);
+                else if (x > vw - margin) xs.push(x - vw);
+                if (y < margin) ys.push(y + vh);
+                else if (y > vh - margin) ys.push(y - vh);
+                var spots = [];
+                for (var i = 0; i < xs.length; i++) {
+                    for (var j = 0; j < ys.length; j++) spots.push([xs[i], ys[j]]);
                 }
-                boat.x = p.x;
-                boat.y = p.y;
+                return spots;
             }
             function step(dt, now, rects) {
                 var input = inputVector(rects);
@@ -1095,11 +1134,15 @@
                         tint: moteTints[(Math.random() * moteTints.length) | 0]
                     });
                 }
+                var spanX = rects[0].x1 - rects[0].x0;
+                var spanY = rects[0].y1 - rects[0].y0;
                 for (var j = motes.length - 1; j >= 0; j--) {
                     var m = motes[j];
                     if (now - m.t >= m.life) { motes.splice(j, 1); continue; }
                     m.x += m.vx * dt;
                     m.y += m.vy * dt;
+                    m.x = rects[0].x0 + wrapAxis(m.x - rects[0].x0, spanX);
+                    m.y = rects[0].y0 + wrapAxis(m.y - rects[0].y0, spanY);
                 }
                 return sp;
             }
@@ -1118,15 +1161,51 @@
                 var depth = clamp((fy - 0.67) / 0.22, 0, 1);
                 var depthScale = 0.84 + depth * 0.32;
                 var rush = Math.min(1, sp / Math.max(1, maxSpeed));
-                var glow = (22 + rush * 12) * depthScale;
-                var pool = ctx.createRadialGradient(boat.x, boat.y, 0, boat.x, boat.y, glow);
-                pool.addColorStop(0, 'rgba(220, 232, 228, 0.16)');
-                pool.addColorStop(0.5, 'rgba(186, 176, 210, 0.06)');
-                pool.addColorStop(1, 'rgba(186, 176, 210, 0)');
-                ctx.fillStyle = pool;
-                ctx.beginPath();
-                ctx.ellipse(boat.x, boat.y + 5 * depthScale, glow * 1.45, glow * 0.36, 0, 0, Math.PI * 2);
-                ctx.fill();
+                var hw = (boatEl.offsetWidth || 100) * 0.72 * depthScale;
+                var hh = (boatEl.offsetHeight || 68) * 0.78 * depthScale;
+                var copies = edgeSpots(boat.x, boat.y, Math.max(hw, hh), c.vw, c.vh);
+                var hx = Math.cos(boat.heading);
+                var hy = Math.sin(boat.heading);
+                var pxn = -hy;
+                var pyn = hx;
+
+                function blit(img, x, y, size) {
+                    var spots = edgeSpots(x, y, size + 8, c.vw, c.vh);
+                    for (var s = 0; s < spots.length; s++) {
+                        ctx.drawImage(img, spots[s][0] - size, spots[s][1] - size, size * 2, size * 2);
+                    }
+                }
+
+                var glow = (18 + rush * 10) * depthScale;
+                for (var copy = 0; copy < copies.length; copy++) {
+                    var bx = copies[copy][0];
+                    var by = copies[copy][1];
+                    var pool = ctx.createRadialGradient(bx, by, 0, bx, by, glow);
+                    pool.addColorStop(0, 'rgba(220, 232, 228, 0.14)');
+                    pool.addColorStop(0.55, 'rgba(186, 176, 210, 0.05)');
+                    pool.addColorStop(1, 'rgba(186, 176, 210, 0)');
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = pool;
+                    ctx.beginPath();
+                    ctx.ellipse(bx, by + 4 * depthScale, glow * 1.35, glow * 0.34, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                /* Vivid rainbow mist just aft of the hull. Offsets
+                   wander, so it never settles into a straight stroke.
+                   blit repeats a puff that crosses an edge. */
+                for (var ribbon = 0; ribbon < rainbowSprites.length; ribbon++) {
+                    var back = (12 + ribbon * 6.5 + rush * ribbon * 4) * depthScale;
+                    var sway = reduced ? (ribbon - 3) * 3.2 : Math.sin(now * 0.0031 + ribbon * 1.17) * (6 + ribbon * 1.4);
+                    var rise = reduced ? 0 : Math.cos(now * 0.0024 + ribbon * 0.9) * 3.5;
+                    var rx = boat.x - hx * back + pxn * sway * depthScale;
+                    var ry = boat.y - hy * back + pyn * sway * 0.55 * depthScale + rise;
+                    var breathe = reduced ? 0.5 : (0.42 + 0.38 * (0.5 + 0.5 * Math.sin(now * 0.0045 + ribbon * 0.8)));
+                    var rsize = (11 + (ribbon % 3) * 3.5 + rush * 4) * depthScale;
+                    ctx.globalAlpha = breathe * 0.62;
+                    blit(rainbowSprites[ribbon], rx, ry, rsize);
+                }
+                ctx.globalAlpha = 1;
 
                 /* Soft puffs along the path. No strokes: a ruled line
                    reads as a drawn tail, and the mist should not. */
@@ -1137,6 +1216,8 @@
                     var prv = trail[Math.max(0, i - 1)];
                     var dx = nxt.x - prv.x;
                     var dy = nxt.y - prv.y;
+                    if (Math.abs(dx) > c.vw * 0.45) dx = 0;
+                    if (Math.abs(dy) > c.vh * 0.45) dy = 0;
                     var len = Math.hypot(dx, dy) || 1;
                     var nx = -dy / len;
                     var ny = dx / len;
@@ -1147,14 +1228,14 @@
                     var fade = Math.pow(t, 0.8);
                     var size = (6 + fade * 11) * depthScale;
                     ctx.globalAlpha = 0.16 + fade * 0.42;
-                    ctx.drawImage(puffSprites[i % 3], x - size, y - size, size * 2, size * 2);
+                    blit(puffSprites[i % 3], x, y, size);
                     if (!reduced && i % 2 === 0) {
                         var tw = Math.sin(now * 0.006 + i * 1.7) * 0.5 + 0.5;
                         var speck = (2.4 + tw * 3.4) * depthScale;
                         var sx = x + nx * (3 + tw * 6);
                         var sy = y - 2 - tw * 5;
                         ctx.globalAlpha = fade * (0.28 + tw * 0.55);
-                        ctx.drawImage(puffSprites[(i + 1) % 3], sx - speck, sy - speck, speck * 2, speck * 2);
+                        blit(puffSprites[(i + 1) % 3], sx, sy, speck);
                     }
                 }
                 ctx.globalAlpha = 1;
@@ -1164,7 +1245,7 @@
                     if (mu < 0 || mu > 1) continue;
                     var mr = mote.r * (1.4 + (1 - mu)) * 3.2;
                     ctx.globalAlpha = (1 - mu) * 0.55;
-                    ctx.drawImage(puffSprites[k % 3], mote.x - mr, mote.y - mr, mr * 2, mr * 2);
+                    blit(puffSprites[k % 3], mote.x, mote.y, mr);
                 }
                 ctx.globalAlpha = 1;
 
@@ -1176,11 +1257,22 @@
                 }
                 var tilt = Math.sin(boat.heading) * 0.28 + roll;
                 var deg = tilt * 180 / Math.PI;
-                boatEl.style.opacity = (0.7 + depth * 0.08).toFixed(3);
-                boatEl.style.transform =
-                    'translate3d(' + boat.x.toFixed(2) + 'px,' + (boat.y + bob).toFixed(2) + 'px,0) ' +
-                    'translate(-50%,-50%) rotate(' + deg.toFixed(2) + 'deg) scale(' +
-                    (boat.facing * depthScale).toFixed(3) + ',' + depthScale.toFixed(3) + ')';
+                var opacity = (0.7 + depth * 0.08).toFixed(3);
+                var shown = {};
+                for (var b = 0; b < copies.length && b < boatEls.length; b++) {
+                    shown[b] = true;
+                    var spot = copies[b];
+                    boatEls[b].style.visibility = 'visible';
+                    boatEls[b].style.opacity = opacity;
+                    boatEls[b].style.transform =
+                        'translate3d(' + spot[0].toFixed(2) + 'px,' + (spot[1] + bob).toFixed(2) + 'px,0) ' +
+                        'translate(-50%,-50%) rotate(' + deg.toFixed(2) + 'deg) scale(' +
+                        (boat.facing * depthScale).toFixed(3) + ',' + depthScale.toFixed(3) + ')';
+                }
+                for (var hidden = 0; hidden < boatEls.length; hidden++) {
+                    if (shown[hidden]) continue;
+                    boatEls[hidden].style.visibility = 'hidden';
+                }
             }
 
             var DIR = {
