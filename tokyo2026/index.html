@@ -673,6 +673,24 @@
             </div>
         </section>
 
+        <section id="meals-section" aria-label="尚未確認的餐次" class="bg-washi-card dark:bg-slate-900 rounded-2xl p-4 sm:p-6 ryokan-frame border border-washi-border dark:border-slate-700">
+            <div class="flex items-end justify-between flex-wrap gap-3 mb-3">
+                <h2 class="font-serif font-extrabold text-lg sm:text-xl text-sumi-900 dark:text-white flex items-start gap-2.5 min-w-0">
+                    <span class="w-1.5 h-6 rounded-full bg-kin-700 inline-block shrink-0 mt-0.5" aria-hidden="true"></span>
+                    <span>尚未確認的餐次</span>
+                </h2>
+                <span class="tag-pending">每日五餐</span>
+            </div>
+            <p class="text-xs sm:text-sm text-sumi-700 dark:text-slate-300 mb-3">早餐、午餐、下午茶、晚餐、宵夜。下列只列尚未確認者。</p>
+            <ul class="space-y-2 text-sm sm:text-[0.95rem] text-sumi-900 dark:text-slate-100">
+                <li class="leading-relaxed"><span class="font-serif font-extrabold">12月26日 (週六)</span>　未確認：早餐（出發前）、下午茶、宵夜。午餐時段在 CX520 機上；晚餐已確認 19:45 Beef Kitchen 橫濱店。</li>
+                <li class="leading-relaxed"><span class="font-serif font-extrabold">12月27日 (週日)</span>　未確認：早餐（里士滿不含早餐）、午餐（魚樂亭僅為建議）、下午茶、宵夜。晚餐／翌日早餐屬伊薩里比半膳，具體餐次待向旅館確認。</li>
+                <li class="leading-relaxed"><span class="font-serif font-extrabold">12月28日 (週一)</span>　未確認：午餐、下午茶、宵夜。早餐屬伊薩里比半膳待確認；晚餐已確認宙 SORA 會席。</li>
+                <li class="leading-relaxed"><span class="font-serif font-extrabold">12月29日 (週二)</span>　未確認：午餐、下午茶、晚餐、宵夜。早餐已確認宙 SORA 旅館早餐。</li>
+                <li class="leading-relaxed"><span class="font-serif font-extrabold">12月30日 (週三)</span>　未確認：早餐（京急 EX 不含早餐）、下午茶、宵夜。午餐已確認 11:00 SUSHI TOKYO TEN、橫濱店；晚餐時段在 CX505 機上。</li>
+            </ul>
+        </section>
+
         <section id="itinerary-section" class="space-y-5 sm:space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div class="min-w-0">
@@ -721,6 +739,10 @@
                         </div>
                     </button>
                     <div id="body-day-1" class="day-body p-4 sm:p-7">
+                        <div class="note-warn mb-4">
+                            <i data-lucide="utensils" class="w-4 h-4 shrink-0 mt-0.5 text-shu-700 dark:text-kin-400"></i>
+                            <span>未確認：早餐（出發前）、下午茶、宵夜。午餐時段在 CX520 機上；晚餐已確認 19:45 Beef Kitchen 橫濱店。</span>
+                        </div>
                         <div class="timeline-line">
                             <div class="tl-item">
                                 <div class="tl-dot bg-ai-800"><i data-lucide="plane-takeoff" class="w-4 h-4"></i></div>
@@ -817,6 +839,10 @@
                         </div>
                     </button>
                     <div id="body-day-2" class="day-body p-4 sm:p-7">
+                        <div class="note-warn mb-4">
+                            <i data-lucide="utensils" class="w-4 h-4 shrink-0 mt-0.5 text-shu-700 dark:text-kin-400"></i>
+                            <span>未確認：早餐（里士滿不含早餐）、午餐（魚樂亭僅為建議）、下午茶、宵夜。晚餐／翌日早餐屬伊薩里比半膳，具體餐次待向旅館確認。</span>
+                        </div>
                         <div class="timeline-line">
                             <div class="tl-item">
                                 <div class="tl-dot bg-shu-700"><i data-lucide="bed" class="w-4 h-4"></i></div>
@@ -903,6 +929,10 @@
                         </div>
                     </button>
                     <div id="body-day-3" class="day-body p-4 sm:p-7">
+                        <div class="note-warn mb-4">
+                            <i data-lucide="utensils" class="w-4 h-4 shrink-0 mt-0.5 text-shu-700 dark:text-kin-400"></i>
+                            <span>未確認：午餐、下午茶、宵夜。早餐屬伊薩里比半膳待確認；晚餐已確認宙 SORA 會席。</span>
+                        </div>
                         <div class="timeline-line">
                             <div class="tl-item">
                                 <div class="tl-dot bg-ai-800"><i data-lucide="sunrise" class="w-4 h-4"></i></div>
@@ -994,6 +1024,10 @@
                         </div>
                     </button>
                     <div id="body-day-4" class="day-body p-4 sm:p-7">
+                        <div class="note-warn mb-4">
+                            <i data-lucide="utensils" class="w-4 h-4 shrink-0 mt-0.5 text-shu-700 dark:text-kin-400"></i>
+                            <span>未確認：午餐、下午茶、晚餐、宵夜。早餐已確認宙 SORA 旅館早餐。</span>
+                        </div>
                         <div class="timeline-line">
                             <div class="tl-item">
                                 <div class="tl-dot bg-shu-700"><i data-lucide="bed" class="w-4 h-4"></i></div>
@@ -1094,6 +1128,10 @@
                         </div>
                     </button>
                     <div id="body-day-5" class="day-body p-4 sm:p-7">
+                        <div class="note-warn mb-4">
+                            <i data-lucide="utensils" class="w-4 h-4 shrink-0 mt-0.5 text-shu-700 dark:text-kin-400"></i>
+                            <span>未確認：早餐（京急 EX 不含早餐）、下午茶、宵夜。午餐已確認 11:00 SUSHI TOKYO TEN、橫濱店；晚餐時段在 CX505 機上。</span>
+                        </div>
                         <div class="timeline-line">
                             <div class="tl-item">
                                 <div class="tl-dot bg-ai-800"><i data-lucide="clock-alert" class="w-4 h-4"></i></div>
@@ -1594,6 +1632,13 @@
   兩間禁菸 Moderate double 客房，三位成人，不含早餐
   經 Klook 預訂
   免費取消期限：2026年12月28日日本時間 16:00
+
+尚未確認的餐次（每日五餐：早餐、午餐、下午茶、晚餐、宵夜）
+・12/26 未確認：早餐（出發前）、下午茶、宵夜。午餐時段在 CX520 機上；晚餐已確認 19:45 Beef Kitchen 橫濱店
+・12/27 未確認：早餐（里士滿不含早餐）、午餐（魚樂亭僅為建議）、下午茶、宵夜。晚餐／翌日早餐屬伊薩里比半膳，具體餐次待向旅館確認
+・12/28 未確認：午餐、下午茶、宵夜。早餐屬伊薩里比半膳待確認；晚餐已確認宙 SORA 會席
+・12/29 未確認：午餐、下午茶、晚餐、宵夜。早餐已確認宙 SORA 旅館早餐
+・12/30 未確認：早餐（京急 EX 不含早餐）、下午茶、宵夜。午餐已確認 11:00 SUSHI TOKYO TEN、橫濱店；晚餐時段在 CX505 機上
 
 已訂餐廳
 ・12/26 19:45 Beef Kitchen 橫濱店（ビーフキッチン 横浜店）已確認，三位成人
