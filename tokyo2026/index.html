@@ -142,7 +142,8 @@
         .day-tab[aria-pressed="true"] { background: #9A4034; border-color: #9A4034; color: #fff; }
         .dark .day-tab { background: #211C17; color: #F3EEE6; border-color: #3A342C; }
         .dark .day-tab[aria-pressed="true"] { background: #9A4034; color: #fff; }
-        .meal-grid { display: grid; gap: 0.65rem; }
+        .meal-grid { display: none; gap: 0.65rem; }
+        @media (min-width: 640px) { .meal-grid { display: grid; } }
         .meal-row {
             display: grid;
             grid-template-columns: 4.6rem repeat(5, minmax(0, 1fr));
@@ -254,6 +255,13 @@
                     <h2 class="font-serif text-xl font-bold mt-1">尚未確認的餐次</h2>
                 </div>
                 <p class="muted text-xs hidden sm:block">早 · 午 · 下午茶 · 晚 · 宵夜</p>
+            </div>
+            <div class="sm:hidden space-y-2 text-sm">
+                <p class="note" style="margin-top:0"><strong>26 六</strong>　未確認：早餐（出發前）、下午茶、宵夜。午餐 CX520 機上；晚餐 19:45 已確認。</p>
+                <p class="note"><strong>27 日</strong>　未確認：早餐（里士滿不含）、午餐（魚樂亭僅建議）、下午茶、宵夜。晚餐待確認半膳。</p>
+                <p class="note"><strong>28 一</strong>　未確認：午餐、下午茶、宵夜。早餐待確認半膳；晚餐宙 SORA 會席已確認。</p>
+                <p class="note"><strong>29 二</strong>　未確認：午餐、下午茶、晚餐、宵夜。早餐宙 SORA 已確認。</p>
+                <p class="note"><strong>30 三</strong>　未確認：早餐（京急 EX 不含）、下午茶、宵夜。午餐 11:00 已確認；晚餐 CX505 機上。</p>
             </div>
             <div class="meal-grid text-sm">
                 <div class="meal-row hidden sm:grid muted text-xs font-bold">
