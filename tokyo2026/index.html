@@ -453,7 +453,18 @@
                         <div><span class="time-pill">12:00 前</span></div>
                         <div>
                             <div class="flex flex-wrap items-center gap-2"><h4 class="font-serif font-bold">伊薩里比退房</h4><span class="badge badge-ok">已確認</span></div>
-                            <p class="note">半膳早餐鐘點依旅館安排。前往修善寺的班次未訂。</p>
+                            <p class="note">半膳早餐鐘點依旅館安排。酒店限時仍是 12:00 前退房。若趕 10:56 伊豆大川目標班次（徒步約 8 分），須提早離開，約 10:45 前退房。</p>
+                        </div>
+                    </div>
+                    <div class="slot">
+                        <div><span class="time-pill">10:56</span></div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2"><h4 class="font-serif font-bold">伊豆大川 → 伊東 → 修善寺</h4><span class="badge badge-wait">目標班次</span></div>
+                            <p class="note">這是目標時刻，尚未訂票。全程約 2 小時 24 分，預計約 13:11 到達。旅館往伊豆大川站徒步約 8 分。</p>
+                            <p class="note">10:56 伊豆大川站上車，IZ 伊豆急行線往熱海，普通，6 站、約 30 分，11:26 到伊東站。後備班次：12:19、13:03。</p>
+                            <p class="note">伊東站步行約 3 分至 4 號月台，等候最多約 21 分。11:50 巴士 I41 往修善寺站，46 站、約 57 分，12:47 到修善寺站。後備班次：13:30。</p>
+                            <p class="note">修善寺站步行約 1 分，等候最多約 17 分，轉乘巴士 C10，預計約 13:11 到達。C10 開車時刻與下車站以當日為準。</p>
+                            <div class="mt-2"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%BC%8A%E8%B1%86%E5%A4%A7%E5%B7%9D%E9%A7%85&amp;destination=%E4%BF%AE%E5%96%84%E5%AF%BA%E9%A7%85&amp;travelmode=transit" target="_blank" rel="noopener">路線地圖</a></div>
                         </div>
                     </div>
                     <div class="slot">
@@ -750,7 +761,10 @@
 ・26日私人接機：成田第二航廈往里士滿
 ・26日 19:45 Beef Kitchen 橫濱店
 ・27日普通特急踊子號 7，10:54 橫濱 6 號月台，伊豆高原 12:40
-・30日 11:00 SUSHI TOKYO TEN、橫濱店`;
+・30日 11:00 SUSHI TOKYO TEN、橫濱店
+
+目標班次（未訂）
+・28日 10:56 伊豆大川 → IZ 伊豆急行線 11:26 伊東；11:50 巴士 I41（4 號月台）12:47 修善寺站；轉巴士 C10，預計約 13:11。後備：伊豆急行 12:19／13:03，I41 13:30。這是目標時刻，不是已訂車票。若趕 10:56，伊薩里比約 10:45 前退房（酒店限時仍為 12:00 前）。`;
             const done = () => showToast('已複製行程');
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(summary).then(done).catch(() => showToast('複製失敗'));
