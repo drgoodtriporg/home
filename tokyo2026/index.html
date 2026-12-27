@@ -186,6 +186,13 @@
             border: 1px solid #E4DACA;
         }
         .dark .meal-photo { border-color: #3A342C; }
+        .meal-photo-grid .meal-photo {
+            max-width: none;
+            margin-top: 0;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center;
+        }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { scrollbar-width: none; }
         .safe-bottom { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); }
@@ -269,7 +276,7 @@
                 <p class="muted text-xs hidden sm:block">早 · 午 · 下午茶 · 晚 · 宵夜</p>
             </div>
             <div class="sm:hidden space-y-2 text-sm">
-                <p class="note" style="margin-top:0"><strong>26 六</strong>　未確認：早餐（出發前）、下午茶。午餐 CX520 機上；晚餐 19:45 已確認；宵夜磯丸水産已用餐。</p>
+                <p class="note" style="margin-top:0"><strong>26 六</strong>　未確認：早餐（出發前）、下午茶。午餐 CX520 機上；晚餐 19:45 已用餐；宵夜磯丸水産已用餐。</p>
                 <p class="note"><strong>27 日</strong>　未確認：下午茶、宵夜。早餐麺場 浜虎已用餐，建議。午餐海鮮料理 おかりば已用餐。晚餐伊薩里比已用餐。</p>
                 <p class="note"><strong>28 一</strong>　未確認：午餐、下午茶、宵夜。早餐待確認半膳；晚餐宙 SORA 會席已確認。</p>
                 <p class="note"><strong>29 二</strong>　未確認：午餐、下午茶、晚餐、宵夜。早餐宙 SORA 已確認。</p>
@@ -284,7 +291,7 @@
                     <div class="meal-cell is-wait">早<br>未確認<br><span class="font-medium">出發前</span></div>
                     <div class="meal-cell is-air">午<br>CX520<br>機上</div>
                     <div class="meal-cell is-wait">下午茶<br>未確認</div>
-                    <div class="meal-cell is-ok">晚<br>已確認<br>19:45</div>
+                    <div class="meal-cell is-ok">晚<br>已用餐<br>19:45</div>
                     <div class="meal-cell is-ok">宵夜<br>已用餐<br>磯丸水産</div>
                 </div>
                 <div class="meal-row">
@@ -383,9 +390,14 @@
                     <div class="slot">
                         <div><span class="time-pill">19:45</span></div>
                         <div>
-                            <div class="flex flex-wrap items-center gap-2"><h4 class="font-serif font-bold">Beef Kitchen 橫濱店</h4><span class="badge badge-ok">已確認</span></div>
+                            <div class="flex flex-wrap items-center gap-2"><h4 class="font-serif font-bold">Beef Kitchen 橫濱店</h4><span class="badge badge-ok">已用餐</span></div>
                             <p class="addr">ビーフキッチン 横浜店 · 鶴屋町 2-15 クレインヨコハマ 4F</p>
                             <p class="note">三位成人。與里士滿同在鶴屋町。</p>
+                            <div class="mt-2.5 grid grid-cols-3 gap-2 meal-photo-grid">
+                                <img class="meal-photo" src="beef-kitchen-dinner-1-2026-12-26.jpg" alt="Beef Kitchen 橫濱店 晚餐 1" width="1200" height="1600" loading="lazy">
+                                <img class="meal-photo" src="beef-kitchen-dinner-2-2026-12-26.jpg" alt="Beef Kitchen 橫濱店 晚餐 2" width="1200" height="1600" loading="lazy">
+                                <img class="meal-photo" src="beef-kitchen-dinner-3-2026-12-26.jpg" alt="Beef Kitchen 橫濱店 晚餐 3" width="1200" height="1600" loading="lazy">
+                            </div>
                             <div class="mt-2 flex flex-wrap gap-2">
                                 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E3%83%93%E3%83%BC%E3%83%95%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%20%E6%A8%AA%E6%B5%9C%E5%BA%97%20%E9%B6%B4%E5%B1%8B%E7%94%BA" target="_blank" rel="noopener">地圖</a>
                                 <a class="map-link" href="https://tabelog.com/kanagawa/A1401/A140101/14031061/" target="_blank" rel="noopener">食べログ (3.52)</a>
