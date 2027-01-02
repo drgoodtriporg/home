@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京 4 日 3 夜長者友善行程指南（4月1日 - 4月4日）</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC 與 Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        palace: {
+                            red: '#8E2323',      // 故宮朱紅
+                            redLight: '#A83232', // 淺朱紅
+                            redBg: '#FDF5F5',    // 極淺紅底
+                            gold: '#C59B27',     // 琉璃金
+                            goldLight: '#F6EED5',// 淺金底
+                            paper: '#FAF7F2',    // 溫暖宣紙米白
+                            card: '#FFFFFF',     // 卡片純白
+                            ink: '#221E1D',      // 濃墨深色字（高對比）
+                            muted: '#5C534E',    // 次要文字
+                            jade: '#2C6E58',     // 青玉綠（貼士與完成狀態）
+                            jadeBg: '#EFF7F4'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基礎字級與大字版切換機制 (使用 rem 自動等比放大) */
+        html {
+            font-size: 16px;
+            transition: font-size 0.25s ease;
+        }
+        html.large-text-mode {
+            font-size: 20px;
+        }
+        @media (max-width: 640px) {
+            html.large-text-mode {
+                font-size: 19px;
+            }
+        }
+
+        body {
+            background-color: #FAF7F2;
+            color: #221E1D;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-image: radial-gradient(#E6DEC8 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+
+        /* 新中式裝飾邊框細節 */
+        .imperial-border {
+            border: 1px solid #E5DCCB;
+            box-shadow: 0 4px 20px -2px rgba(142, 35, 35, 0.05);
+        }
+
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #C59B27, transparent);
+        }
+
+        .sight-photo {
+            margin: 0;
+        }
+        .sight-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            border: 1px solid #E5DCCB;
+            background: #FAF7F2;
+        }
+        .sight-photo-portrait img {
+            max-height: 18rem;
+            object-fit: cover;
+            object-position: center 38%;
+        }
+        .sight-photo figcaption {
+            margin-top: 0.45rem;
+            color: #5C534E;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .sight-photo figcaption strong {
+            display: block;
+            color: #221E1D;
+            font-weight: 700;
+        }
+        .sight-credit {
+            display: block;
+            margin-top: 0.15rem;
+            font-size: 0.75rem;
+        }
+        .sight-credit a {
+            color: #8E2323;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* 列印樣式優化 */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .day-card, .section-block {
+                display: block !important;
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #CCCCCC !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .day-content {
+                display: block !important;
+            }
+            .sight-photo img {
+                max-height: 12rem;
+                object-fit: cover;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-palace-goldLight selection:color-palace-red pb-20">
+
+    <!-- 頂部懸浮工具列（長者友善控制項） -->
+    <div class="sticky top-0 z-50 bg-palace-paper/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- 快速導航錨點 -->
+            <nav class="flex flex-wrap items-center gap-1 sm:gap-2 py-1 max-w-full" aria-label="區塊導航">
+                <a href="#itinerary" class="px-3 py-1.5 rounded-lg text-sm font-bold text-palace-red bg-palace-redBg hover:bg-palace-red hover:text-white transition whitespace-nowrap">每日行程</a>
+                <a href="#updates" class="px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-amber-100/60 transition whitespace-nowrap">更正與建議</a>
+                <a href="#hotel" class="px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-amber-100/60 transition whitespace-nowrap">住宿資訊</a>
+                <a href="#transport" class="px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-amber-100/60 transition whitespace-nowrap">交通與長城</a>
+                <a href="#checklist" class="px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-amber-100/60 transition whitespace-nowrap flex items-center gap-1">
+                    <span>行前清單</span>
+                    <span id="nav-progress-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-palace-jade text-white font-bold">0/7</span>
+                </a>
+            </nav>
+
+            <!-- 功能按鈕群：大字版、複製、列印 -->
+            <div class="flex items-center gap-2 ml-auto">
+                <button id="btn-font-toggle" onclick="toggleFontSize()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-sm bg-palace-goldLight text-palace-ink border border-palace-gold/50 hover:bg-palace-gold hover:text-white transition shadow-sm" aria-pressed="false">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                    <span id="font-toggle-label">大字版</span>
+                </button>
+
+                <button onclick="copyFullItinerary()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium text-sm bg-white text-palace-ink border border-stone-300 hover:border-palace-red hover:text-palace-red transition shadow-sm" title="複製純文字行程到 WhatsApp 或備忘錄">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <span class="hidden sm:inline">一鍵複製</span>
+                </button>
+
+                <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl font-medium text-sm bg-white text-palace-ink border border-stone-300 hover:border-palace-red hover:text-palace-red transition shadow-sm" title="列印或另存為 PDF">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <span class="hidden md:inline">列印 / PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主容器 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-10">
+
+        <!-- 皇城主題橫幅與頂部概覽卡片 -->
+        <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-palace-red via-[#7A1C1C] to-[#591212] text-white p-6 sm:p-10 shadow-xl border-2 border-palace-gold/40">
+            <!-- 裝飾傳統雲紋背景 SVG -->
+            <svg class="absolute right-0 top-0 w-64 h-64 text-palace-gold opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                <path d="M100 15L15 75h20v95h130V75h20L100 15zm0 25l50 35H50l50-35zm-45 50h90v65H55V90z"/>
+            </svg>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-palace-gold/25 border border-palace-gold/60 text-amber-200 text-sm font-medium mb-4">
+                    <span>🌸 春遊皇城・輕鬆慢享</span>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold tracking-wide leading-snug text-amber-50">
+                    北京 4 日 3 夜長者友善行程指南
+                </h1>
+                <p class="mt-2 text-amber-100/90 text-base sm:text-lg">
+                    專為家庭同行與長者舒適度度身設計・不趕路、少爬梯、住皇城根下
+                </p>
+
+                <!-- 頂部 4 大概覽資訊卡片 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-7">
+                    <!-- 日期 -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <div class="flex items-center gap-2 text-amber-300 text-sm font-bold mb-1">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            <span>出行日期</span>
+                        </div>
+                        <p class="font-bold text-base">4月1日（週四）至 4月4日（週日）</p>
+                        <p class="text-amber-200/85 text-sm mt-0.5">共 4 日 3 夜</p>
+                        <p class="text-amber-200/85 text-sm mt-0.5">4月3–4日清明假期</p>
+                    </div>
+
+                    <!-- 同行人數 -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <div class="flex items-center gap-2 text-amber-300 text-sm font-bold mb-1">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            <span>同行人數</span>
+                        </div>
+                        <p class="font-bold text-base">6 位成人同行</p>
+                        <p class="text-amber-200/85 text-sm mt-0.5">當中包含 2 位長者</p>
+                    </div>
+
+                    <!-- 春季天氣 -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <div class="flex items-center gap-2 text-amber-300 text-sm font-bold mb-1">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path><circle cx="12" cy="12" r="4"></circle></svg>
+                            <span>春季天氣</span>
+                        </div>
+                        <p class="font-bold text-base">約 8°C – 20°C</p>
+                        <p class="text-amber-200/85 text-sm mt-0.5">早晚溫差大、百花盛開、偏乾燥</p>
+                    </div>
+
+                    <!-- 核心原則 -->
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <div class="flex items-center gap-2 text-amber-300 text-sm font-bold mb-1">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>核心原則</span>
+                        </div>
+                        <p class="font-bold text-base">每日 1–2 個核心景點</p>
+                        <p class="text-amber-200/85 text-sm mt-0.5">少走回頭路、善用包車與代步工具</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             區塊一：每日行程
+        =========================================== -->
+        <section id="itinerary" class="scroll-mt-20 space-y-5 section-block">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-palace-gold/30 pb-4">
+                <div>
+                    <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Daily Itinerary</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                        <span class="w-2 h-7 bg-palace-red rounded-full inline-block"></span>
+                        每日詳細行程
+                    </h2>
+                </div>
+
+                <!-- 單日篩選與全部展開/收合控制列 -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <div class="inline-flex bg-stone-200/70 p-1 rounded-xl">
+                        <button onclick="filterDays('all')" id="filter-all" class="day-filter-btn px-3 py-1.5 rounded-lg text-sm font-bold bg-palace-red text-white shadow-sm transition">全部日子</button>
+                        <button onclick="filterDays(1)" id="filter-1" class="day-filter-btn px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-white/60 transition">Day 1</button>
+                        <button onclick="filterDays(2)" id="filter-2" class="day-filter-btn px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-white/60 transition">Day 2</button>
+                        <button onclick="filterDays(3)" id="filter-3" class="day-filter-btn px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-white/60 transition">Day 3</button>
+                        <button onclick="filterDays(4)" id="filter-4" class="day-filter-btn px-3 py-1.5 rounded-lg text-sm font-medium text-palace-ink hover:bg-white/60 transition">Day 4</button>
+                    </div>
+                    <button onclick="toggleAllDays()" id="btn-expand-all" class="px-3 py-2 rounded-xl text-sm font-medium bg-white border border-stone-300 text-palace-muted hover:text-palace-ink transition">
+                        收合全部
+                    </button>
+                </div>
+            </div>
+
+            <!-- 行程卡片列表 -->
+            <div class="space-y-5" id="days-container">
+
+                <!-- Day 1 -->
+                <article data-day="1" class="day-card bg-palace-card rounded-2xl imperial-border overflow-hidden transition">
+                    <button onclick="toggleDayCard(1)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">
+                                Day 1｜4月1日（週四）
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">
+                                抵達與老北京初體驗
+                            </h3>
+                        </div>
+                        <span id="chevron-1" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                        </span>
+                    </button>
+
+                    <div id="day-content-1" class="day-content p-5 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- 上午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm mb-2.5">
+                                    <span>🌅 上午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    抵達北京，由<strong>專車接機／接站</strong>直接前往王府井酒店。酒店入住時間為 <strong>14:00</strong>，較早抵達只能先寄放行李。
+                                </p>
+                            </div>
+
+                            <!-- 下午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 font-bold text-sm mb-2.5">
+                                    <span>☀️ 下午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>天壇公園</strong>（重點遊覽祈年殿、丹陛橋、回音壁）。<strong>建議：</strong>上午抵達可保留天壇與前門，南門進、北門出；午後才抵達則縮短天壇，或改由東門進出。
+                                </p>
+                            </div>
+
+                            <!-- 晚上與餐飲 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-sm mb-2.5">
+                                    <span>🌙 晚上 ＆ 餐飲</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>前門大街／鮮魚口</strong>漫步感受老北京風情；晚餐品嚐老字號烤鴨（如<strong>便宜坊、全聚德</strong>）或銅鍋涮羊肉。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="tiantan-hall-of-prayer.jpg" alt="天壇公園祈年殿" width="1000" height="664" loading="lazy">
+                                <figcaption>
+                                    <strong>天壇公園・祈年殿</strong>
+                                    <span class="sight-credit">攝影：yeowatzup。來源：<a href="https://commons.wikimedia.org/wiki/File:Tiantan.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="qianmen-street.jpg" alt="前門大街步行街與正陽門" width="1000" height="666" loading="lazy">
+                                <figcaption>
+                                    <strong>前門大街</strong>
+                                    <span class="sight-credit">攝影：Gary Todd。來源：<a href="https://commons.wikimedia.org/wiki/File:Qianmen_Dajie_Walking_Street_and_Qianmen_Gate_(9870535725).jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <!-- 長者友善貼士 -->
+                        <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
+                            <span class="text-xl shrink-0 mt-0.5">🌿</span>
+                            <div>
+                                <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
+                                <p class="text-palace-ink mt-0.5 leading-relaxed">
+                                    天壇全園多為平坦步道、古柏樹蔭多，且無障礙設施十分完善；第一天刻意不排太滿，讓長者輕鬆適應北京氣候與節奏。酒店 14:00 前只能寄放行李，不宜把先回房休息當成已可入住。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Day 2 -->
+                <article data-day="2" class="day-card bg-palace-card rounded-2xl imperial-border overflow-hidden transition">
+                    <button onclick="toggleDayCard(2)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">
+                                Day 2｜4月2日（週五）
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">
+                                皇城中軸線精華
+                            </h3>
+                        </div>
+                        <span id="chevron-2" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                        </span>
+                    </button>
+
+                    <div id="day-content-2" class="day-content p-5 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- 上午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm mb-2.5">
+                                    <span>🌅 上午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>天安門廣場</strong>須另行預約，不能以故宮門票代替。拍照後進入<strong>故宮博物院</strong>（只走中軸線三大殿＋珍寶館，約 3 小時）。
+                                </p>
+                            </div>
+
+                            <!-- 下午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 font-bold text-sm mb-2.5">
+                                    <span>☀️ 下午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    故宮神武門出。<strong>建議：</strong>景山公園列為第一個可刪項目；若仍有體力，可只在山下拍照或坐園內電瓶車，不強求登頂。回酒店僅十餘分鐘車程，可充分午休。
+                                </p>
+                            </div>
+
+                            <!-- 晚上與餐飲 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-sm mb-2.5">
+                                    <span>🌙 晚上 ＆ 餐飲</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>什剎海／後海</strong>湖畔散步（可乘搭傳統人力三輪車輕鬆遊胡同）；晚餐品嚐精緻京菜（如<strong>四季民福、花家怡園</strong>）。<strong>建議：</strong>先選定分店，兩家旗艦店都不在什剎海邊。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="tiananmen-square.jpg" alt="天安門廣場北面的天安門城樓" width="1000" height="627" loading="lazy">
+                                <figcaption>
+                                    <strong>天安門廣場・天安門城樓</strong>
+                                    <span class="sight-credit">攝影：xiquinhosilva。來源：<a href="https://commons.wikimedia.org/wiki/File:Tiananmen_Square_(54137047250).jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="forbidden-city.jpg" alt="從景山眺望故宮博物院" width="1000" height="500" loading="lazy">
+                                <figcaption>
+                                    <strong>故宮博物院</strong>
+                                    <span class="sight-credit">攝影：Pixelflake。來源：<a href="https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo sight-photo-portrait">
+                                <img src="jingshan-park.jpg" alt="景山公園萬春亭" width="1000" height="1333" loading="lazy">
+                                <figcaption>
+                                    <strong>景山公園</strong>
+                                    <span class="sight-credit">攝影：Charlie fong冯成。來源：<a href="https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg">Wikimedia Commons</a>。授權：<a href="https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg">公有領域</a></span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="shichahai.jpg" alt="什剎海湖畔倒影" width="1000" height="750" loading="lazy">
+                                <figcaption>
+                                    <strong>什剎海／後海</strong>
+                                    <span class="sight-credit">攝影：FANG Chen。來源：<a href="https://commons.wikimedia.org/wiki/File:Beijing_Shichahai_1.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <!-- 長者友善貼士 -->
+                        <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
+                            <span class="text-xl shrink-0 mt-0.5">🌿</span>
+                            <div>
+                                <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
+                                <p class="text-palace-ink mt-0.5 leading-relaxed">
+                                    故宮面積龐大，<strong>午門服務處可免費租借輪椅</strong>，或建議自備輕便「摺疊拐杖凳」隨時坐下休息；省略東西六宮支線可大幅保留體力。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Day 3 -->
+                <article data-day="3" class="day-card bg-palace-card rounded-2xl imperial-border overflow-hidden transition">
+                    <button onclick="toggleDayCard(3)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">
+                                Day 3｜4月3日（週六）
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">
+                                長城好漢與奧運夜景
+                            </h3>
+                        </div>
+                        <span id="chevron-3" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                        </span>
+                    </button>
+
+                    <div id="day-content-3" class="day-content p-5 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- 上午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm mb-2.5">
+                                    <span>🌅 上午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>07:30–08:00</strong> 或略早，酒店門口包車直發 → <strong>慕田峪長城</strong>（車程約 1.5 小時／70 公里，人流比八達嶺少，四月漫山春花盛開）。4 月 3 日已是清明假期首日，宜預留塞車時間。抵達後即乘纜車，不要等到下午。
+                                </p>
+                            </div>
+
+                            <!-- 下午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 font-bold text-sm mb-2.5">
+                                    <span>☀️ 下午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    纜車到達 <strong>14 號敵樓附近</strong>。<strong>14 至 18 號</strong>相對平緩，但仍有斜坡與台階；<strong>19 至 20 號</strong>是較陡的<strong>好漢坡</strong>。<strong>建議：</strong>長者視體力在 15 至 18 號之間折返，略過 19、20 號。維持 <strong>14:30–15:30</strong> 下山返程，並為假期車潮多留時間，回酒店休息。
+                                </p>
+                            </div>
+
+                            <!-- 晚上與餐飲 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-sm mb-2.5">
+                                    <span>🌙 晚上 ＆ 夜景</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>建議：</strong>長者仍有體力才去<strong>奧林匹克公園</strong>看<strong>鳥巢、水立方</strong>夜景與晚餐（園區步道平坦寬敞）。若長城後已疲累，可直接回酒店休息。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="mutianyu-great-wall.jpg" alt="慕田峪長城城牆與敵樓" width="1000" height="666" loading="lazy">
+                                <figcaption>
+                                    <strong>慕田峪長城</strong>
+                                    <span class="sight-credit">攝影：thierrytutin。來源：<a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_at_Mutianyu_in_April_2010_(4563233752).jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="olympic-park-night.jpg" alt="奧林匹克公園鳥巢與水立方夜景" width="1000" height="750" loading="lazy">
+                                <figcaption>
+                                    <strong>奧林匹克公園・鳥巢與水立方</strong>
+                                    <span class="sight-credit">攝影：Alberto Alerigi。來源：<a href="https://commons.wikimedia.org/wiki/File:Water_Cube_(red_dots_version)_%26_Bird%27s_Nest.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <!-- 長者友善貼士 -->
+                        <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
+                            <span class="text-xl shrink-0 mt-0.5">🌿</span>
+                            <div>
+                                <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
+                                <p class="text-palace-ink mt-0.5 leading-relaxed">
+                                    2027 年清明為 4 月 5 日，內地假期為 4 月 3 日至 5 日。4 月 3 日是假期首日，不是清明前夕；3 日與 4 日都要預期人潮與車潮。提早於 8 點前或略早出門；出發前先在酒店去洗手間，抵達慕田峪遊客中心門口即有洗手間。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Day 4 -->
+                <article data-day="4" class="day-card bg-palace-card rounded-2xl imperial-border overflow-hidden transition">
+                    <button onclick="toggleDayCard(4)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">
+                                Day 4｜4月4日（週日）
+                            </span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">
+                                皇家園林與平安返程
+                            </h3>
+                        </div>
+                        <span id="chevron-4" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                        </span>
+                    </button>
+
+                    <div id="day-content-4" class="day-content p-5 sm:p-7 space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- 上午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm mb-2.5">
+                                    <span>🌅 上午</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>頤和園</strong>當日為清明假期，會有假期人潮，宜早入園。<strong>建議：</strong>由新建宮門或東宮門進入，長廊只走一段，或改看十七孔橋；可乘<strong>昆明湖遊船</strong>省腳力。
+                                </p>
+                            </div>
+
+                            <!-- 下午 -->
+                            <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 font-bold text-sm mb-2.5">
+                                    <span>☀️ 下午 ＆ 返程</span>
+                                </div>
+                                <p class="text-palace-ink leading-relaxed font-medium">
+                                    <strong>建議：</strong>若回程航班或火車在中午前後，不要再回王府井取行李；前一晚先買手信（如認明「三禾標誌」的<strong>稻香村京式糕點</strong>），由頤和園直接送機／送站。若仍回酒店，請在 12:00 前取行李或先寄存。
+                                </p>
+                            </div>
+                        </div>
+
+                        <figure class="sight-photo">
+                            <img src="summer-palace.jpg" alt="頤和園萬壽山與昆明湖" width="1000" height="665" loading="lazy">
+                            <figcaption>
+                                <strong>頤和園・萬壽山與昆明湖</strong>
+                                <span class="sight-credit">攝影：xiquinhosilva。來源：<a href="https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
+                            </figcaption>
+                        </figure>
+
+                        <!-- 長者友善貼士 -->
+                        <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
+                            <span class="text-xl shrink-0 mt-0.5">🌿</span>
+                            <div>
+                                <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
+                                <p class="text-palace-ink mt-0.5 leading-relaxed">
+                                    頤和園沿湖平路極多，四月初柳樹發芽、山桃花盛開，風景如畫；長廊兩側處處設有美人靠與長椅，長者隨時可以坐下吹風賞湖景。4 月 4 日仍在清明假期內，宜縮短步行範圍。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊：核實更正與行程建議
+        =========================================== -->
+        <section id="updates" class="scroll-mt-20 space-y-5 section-block">
+            <div class="border-b-2 border-palace-gold/30 pb-4">
+                <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Corrections & Suggestions</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                    <span class="w-2 h-7 bg-palace-gold rounded-full inline-block"></span>
+                    核實更正與行程建議
+                </h2>
+                <p class="text-palace-muted text-sm mt-1">以下更正已寫入上文行程。標示「建議」的項目只供參考，並非已確認預訂。</p>
+            </div>
+
+            <div class="bg-palace-card rounded-3xl imperial-border p-6 sm:p-8 space-y-6">
+                <div class="bg-red-50 border-2 border-palace-red rounded-2xl p-4 sm:p-5 space-y-3">
+                    <h3 class="font-serif font-bold text-xl text-palace-red">已核實更正</h3>
+                    <ul class="space-y-2.5 text-palace-ink leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-palace-red font-bold mt-0.5">●</span>
+                            <span><strong>清明假期：</strong>2027 年清明為 4 月 5 日。內地假期為 4 月 3 日至 5 日，因此 4 月 3 日是假期首日，不是清明前夕。3 日與 4 日都要預期人潮與車潮。</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-palace-red font-bold mt-0.5">●</span>
+                            <span><strong>天安門廣場：</strong>預約期限為提前 1–7 天，不是 1–9 天。故宮門票不能代替廣場預約。4 月 2 日的廣場預約於 2027 年 3 月 26 日 12:00 開放；同日故宮門票於 3 月 26 日 20:00 開放。</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-palace-red font-bold mt-0.5">●</span>
+                            <span><strong>慕田峪長城：</strong>纜車到達 14 號敵樓附近。14 至 18 號相對平緩，但仍有斜坡與台階；19 至 20 號是較陡的好漢坡。建議長者視體力在 15 至 18 號之間折返。</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-palace-red font-bold mt-0.5">●</span>
+                            <span><strong>長者優惠：</strong>並非全部免費。故宮 60 歲或以上為半價；天壇、頤和園免費；慕田峪外地長者為半價。回鄉證可用於預約與入園，但故宮、頤和園、慕田峪的官方長者優惠文字沒有明確寫出回鄉證，出發前請再確認。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="font-serif font-bold text-xl text-palace-ink">行程建議（並非預訂）</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-palace-goldLight text-amber-900 font-bold text-sm mb-2.5">建議｜4月1日</div>
+                            <p class="text-palace-ink leading-relaxed">上午抵達可保留天壇與前門，南門進、北門出。午後才抵達則縮短天壇，或改由東門進出。酒店 14:00 才能入住，較早抵達只能先寄放行李。</p>
+                        </div>
+                        <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-palace-goldLight text-amber-900 font-bold text-sm mb-2.5">建議｜4月2日</div>
+                            <p class="text-palace-ink leading-relaxed">天安門廣場須另行預約。故宮只走中軸線與珍寶館。景山列為第一個可刪項目。四季民福或花家怡園請先選定分店，兩家旗艦店都不在什剎海邊。</p>
+                        </div>
+                        <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-palace-goldLight text-amber-900 font-bold text-sm mb-2.5">建議｜4月3日</div>
+                            <p class="text-palace-ink leading-relaxed">當日已是清明假期首日。07:30–08:00 或略早出發。抵達後即乘纜車。長者可走 14 至 18 號，略過 19、20 號。維持 14:30–15:30 返程，並預留假期車程。長者仍有體力才去奧林匹克公園夜景。</p>
+                        </div>
+                        <div class="bg-palace-paper rounded-2xl p-4 border border-stone-200/70">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-palace-goldLight text-amber-900 font-bold text-sm mb-2.5">建議｜4月4日</div>
+                            <p class="text-palace-ink leading-relaxed">頤和園會有假期人潮，宜早入園，長廊只走一段或改看十七孔橋。若回程在中午前後，不要再回王府井取行李；前一晚先買手信，由頤和園直接前往機場或車站。若仍回酒店，請在 12:00 前取行李或先寄存。</p>
+                        </div>
+                    </div>
+                    <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4">
+                        <h4 class="font-bold text-palace-jade text-base">建議｜交通</h4>
+                        <p class="text-palace-ink mt-0.5 leading-relaxed">6 人同行並攜帶行李時，9 座車比 7 座車穩妥。7 座車通常連司機計算，乘客座位只有 6 個，行李空間也較緊。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊二：住宿資訊
+        =========================================== -->
+        <section id="hotel" class="scroll-mt-20 space-y-5 section-block">
+            <div class="border-b-2 border-palace-gold/30 pb-4">
+                <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Accommodation</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                    <span class="w-2 h-7 bg-palace-gold rounded-full inline-block"></span>
+                    精選皇城根住宿資訊
+                </h2>
+            </div>
+
+            <div class="bg-palace-card rounded-3xl imperial-border p-6 sm:p-8 space-y-6">
+                <!-- 酒店標題與地址 -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-stone-200">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-palace-goldLight text-amber-900 font-bold text-xs mb-2">
+                            ★★★★★ 萬豪旗下五星級酒店
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-palace-ink">
+                            北京金茂萬麗酒店
+                        </h3>
+                        <p class="text-palace-muted font-medium mt-0.5">
+                            Renaissance Beijing Wangfujing Hotel
+                        </p>
+                    </div>
+                    <div class="bg-palace-paper px-4 py-3 rounded-2xl border border-stone-200/80 flex items-center gap-3">
+                        <svg class="w-6 h-6 text-palace-red shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div>
+                            <span class="text-xs text-palace-muted block">酒店地址</span>
+                            <strong class="text-palace-ink">北京市東城區王府井大街 57 號</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 醒目防呆提醒框 -->
+                <div class="bg-red-50 border-2 border-palace-red rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+                    <div class="w-9 h-9 rounded-full bg-palace-red text-white flex items-center justify-center shrink-0 font-bold text-lg mt-0.5">
+                        !
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-palace-red text-lg">訂房重要提醒：切勿訂錯分店！</h4>
+                        <p class="text-palace-ink mt-1 leading-relaxed">
+                            北京共有兩間萬麗酒店，請務必確認英文名稱為 <strong>「Wangfujing（金茂萬麗）」</strong>。切勿誤訂位於朝陽區東三環 CBD 的<strong>「富力萬麗（Renaissance Beijing Capital Hotel）」</strong>，該店距離故宮約 7 公里，早晚高峰容易塞車，不便長者隨時回房休息。入住時間為 14:00，較早抵達只能先寄放行李。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 酒店優勢 & 房型策略 雙欄 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- 酒店優勢 -->
+                    <div class="bg-palace-paper rounded-2xl p-5 border border-stone-200/80 space-y-3">
+                        <h4 class="font-serif font-bold text-lg text-palace-ink flex items-center gap-2">
+                            <span class="text-palace-red">❖</span> 為何最適合你們 6 人同行？
+                        </h4>
+                        <ul class="space-y-2.5 text-palace-ink leading-relaxed">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-palace-gold font-bold mt-0.5">✓</span>
+                                <span><strong>核心黃金地段：</strong>鄰近中國美術館、故宮、景山與天安門，車程僅十餘分鐘，中午隨時可讓長者回房午休充電。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-palace-gold font-bold mt-0.5">✓</span>
+                                <span><strong>生活機能極佳：</strong>旁邊即為王府井商圈，找老字號餐廳、便利店或最後一天買手信都近在咫尺。</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-palace-gold font-bold mt-0.5">✓</span>
+                                <span><strong>上落車零壓力：</strong>酒店正門空間寬敞，方便 7–9 座商務包車停靠上下客；步行約 6 分鐘亦達地鐵 8 號線「中國美術館站」。</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 房型與禮遇策略 -->
+                    <div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-200/80 space-y-3">
+                        <h4 class="font-serif font-bold text-lg text-palace-ink flex items-center gap-2">
+                            <span class="text-palace-gold">❖</span> 3 間房高性價比預訂策略
+                        </h4>
+                        <div class="space-y-3 text-palace-ink leading-relaxed">
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200/60">
+                                <strong class="text-palace-red block mb-1">🏯 1 間「西向高樓層・故宮景觀房」＋ 2 間「標準豪華房」</strong>
+                                <p class="text-sm sm:text-base">
+                                    四月旺季全訂景觀房預算較高。建議訂 <strong>1 間故宮景觀房安排給長者入住</strong>（房內拉開窗簾即可俯瞰紫禁城金頂與景山全景，大家也能集合拍照品茶），其餘 2 間選標準豪華房即可完美平衡預算。
+                                </p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200/60">
+                                <strong class="text-amber-900 block mb-1">🍵 行政樓層禮遇（預算充裕推薦）</strong>
+                                <p class="text-sm sm:text-base">
+                                    行政酒廊同樣坐擁故宮景觀，包含精緻下午茶與傍晚歡樂時光（Happy Hour），長者下午逛累了可直接在酒廊喝茶吃點心。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊三：交通與長城車程指南
+        =========================================== -->
+        <section id="transport" class="scroll-mt-20 space-y-5 section-block">
+            <div class="border-b-2 border-palace-gold/30 pb-4">
+                <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Transportation Guide</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                    <span class="w-2 h-7 bg-palace-red rounded-full inline-block"></span>
+                    6 人交通與長城車程指南
+                </h2>
+            </div>
+
+            <!-- 包車與市區叫車雙卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-palace-card rounded-2xl imperial-border p-6 space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-palace-redBg text-palace-red font-bold text-sm">
+                        🚐 專車包車建議（首選）
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-palace-ink">建議優先 9 座車</h3>
+                    <p class="text-palace-ink leading-relaxed">
+                        強烈建議在<strong>接送機</strong>及 <strong>Day 3 慕田峪長城</strong>（甚至全程）預訂商務車。6 人同行並攜帶行李時，<strong>建議選 9 座車</strong>，例如賓士威霆。7 座車通常連司機計算，乘客座位只有 6 個，行李空間也較緊。獨立座椅寬敞可調斜讓長者在車上補眠，更能免去地鐵安檢與轉乘爬樓梯之苦。
+                    </p>
+                </div>
+
+                <div class="bg-palace-card rounded-2xl imperial-border p-6 space-y-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-sm">
+                        📱 市區短途打車技巧
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-palace-ink">一鍵呼叫「6 座商務車」</h3>
+                    <p class="text-palace-ink leading-relaxed">
+                        市區內若不包車，使用<strong>高德地圖</strong>或<strong>滴滴出行</strong>小程序時，可直接勾選<strong>「6 座商務車」</strong>車型（6 位乘客可同坐一車，視乎車款或需 1 人坐前排副駕），比分成兩部普通的士更容易集合照應。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 長城交通對比卡片 -->
+            <div class="bg-palace-card rounded-3xl imperial-border p-6 sm:p-8 space-y-5">
+                <div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">
+                        長城交通方案對比：為何推薦包車去慕田峪？
+                    </h3>
+                    <p class="text-palace-muted mt-1">
+                        從王府井金茂萬麗酒店出發，單程約 70 公里，兩者真實耗時與體力消耗比較如下：
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- 推薦方案：慕田峪包車 -->
+                    <div class="rounded-2xl border-2 border-palace-jade bg-palace-jadeBg/60 p-5 relative">
+                        <span class="absolute -top-3.5 right-4 px-3 py-1 rounded-full bg-palace-jade text-white text-xs font-bold shadow">
+                            ★ 長者同行首選・最省力
+                        </span>
+                        <h4 class="font-serif font-bold text-xl text-palace-jade mb-3">
+                            方案 A：王府井包車直達「慕田峪長城」
+                        </h4>
+                        <ul class="space-y-2.5 text-palace-ink">
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-palace-jade">●</span>
+                                <span><strong>單程時間：</strong>約 <strong>1.5 小時</strong>。4 月 3 日已是清明假期首日，即使 07:30–08:00 或略早出發，仍宜預留塞車時間。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-palace-jade">●</span>
+                                <span><strong>零轉乘折騰：</strong>酒店大堂門口直接上車，一覺睡到景區門口，無需搬運隨身物品過多重鐵路安檢。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-palace-jade">●</span>
+                                <span><strong>遊覽體驗佳：</strong>遊客密度比八達嶺低得多。纜車到達 14 號敵樓附近；14 至 18 號相對平緩，但仍有斜坡與台階，長者可在此段散步拍照。</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 對照方案：八達嶺高鐵 -->
+                    <div class="rounded-2xl border border-stone-300 bg-stone-50 p-5">
+                        <h4 class="font-serif font-bold text-xl text-stone-700 mb-3">
+                            方案 B：搭高鐵前往「八達嶺長城」
+                        </h4>
+                        <ul class="space-y-2.5 text-palace-muted">
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-stone-400">●</span>
+                                <span><strong>表面車程 vs 真實耗時：</strong>高鐵本身雖僅 <strong>30 分鐘</strong>，但從王府井打車去北京北站／清河站需 <strong>30–40 分鐘</strong>。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-stone-400">●</span>
+                                <span><strong>轉乘較折騰：</strong>加上提早進站刷證安檢、候車、出站步行長通道，<strong>總耗時同樣接近 1.5 小時</strong>，卻多了大量步行。</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="font-bold text-stone-400">●</span>
+                                <span><strong>假日人潮多：</strong>4 月 3 日已是清明假期首日，八達嶺極易人山人海，高鐵回程票亦需提前搶票且時間受限。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             區塊四：預約搶票與行前清單 (互動 localStorage)
+        =========================================== -->
+        <section id="checklist" class="scroll-mt-20 space-y-5 section-block">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-palace-gold/30 pb-4">
+                <div>
+                    <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Booking & Checklist</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                        <span class="w-2 h-7 bg-palace-jade rounded-full inline-block"></span>
+                        預約搶票與行前準備清單
+                    </h2>
+                    <p class="text-palace-muted text-sm mt-1">點擊項目即可打勾記錄，進度會自動保存在你的手機或電腦瀏覽器中。</p>
+                </div>
+
+                <div class="flex items-center gap-3 no-print">
+                    <div class="text-right">
+                        <span class="text-xs text-palace-muted block">準備進度</span>
+                        <strong id="checklist-counter" class="text-palace-jade text-lg">已完成 0 / 7 項</strong>
+                    </div>
+                    <button onclick="resetChecklist()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-200/80 text-palace-muted hover:bg-stone-300 hover:text-palace-ink transition">
+                        重設清單
+                    </button>
+                </div>
+            </div>
+
+            <!-- 進度條 -->
+            <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden no-print">
+                <div id="checklist-progress-bar" class="h-full bg-palace-jade transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- 互動勾選列表 -->
+            <div id="checklist-items" class="bg-palace-card rounded-3xl imperial-border divide-y divide-stone-200/80 overflow-hidden">
+                <!-- 由 JavaScript 動態渲染並綁定 localStorage -->
+            </div>
+        </section>
+
+        <!-- 相片來源與授權 -->
+        <section id="credits" class="scroll-mt-20 space-y-5 section-block">
+            <div class="border-b-2 border-palace-gold/30 pb-4">
+                <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Photo Credits</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
+                    <span class="w-2 h-7 bg-palace-gold rounded-full inline-block"></span>
+                    相片來源與授權
+                </h2>
+                <p class="text-palace-muted text-sm mt-1">以下相片均存於本頁資料夾。為方便手機瀏覽，檔案已縮小尺寸。</p>
+            </div>
+            <div class="bg-palace-card rounded-3xl imperial-border p-6 sm:p-8">
+                <ul class="space-y-3 text-palace-ink leading-relaxed text-sm sm:text-base">
+                    <li><strong>天壇公園・祈年殿：</strong>攝影 yeowatzup。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Tiantan.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
+                    <li><strong>前門大街：</strong>攝影 Gary Todd。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Qianmen_Dajie_Walking_Street_and_Qianmen_Gate_(9870535725).jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>。</li>
+                    <li><strong>天安門廣場・天安門城樓：</strong>攝影 xiquinhosilva。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Tiananmen_Square_(54137047250).jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
+                    <li><strong>故宮博物院：</strong>攝影 Pixelflake。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>。</li>
+                    <li><strong>景山公園：</strong>攝影 Charlie fong冯成。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg">公有領域</a>。</li>
+                    <li><strong>什剎海／後海：</strong>攝影 FANG Chen。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Beijing_Shichahai_1.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>。</li>
+                    <li><strong>慕田峪長城：</strong>攝影 thierrytutin。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_at_Mutianyu_in_April_2010_(4563233752).jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
+                    <li><strong>奧林匹克公園・鳥巢與水立方：</strong>攝影 Alberto Alerigi。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Water_Cube_(red_dots_version)_%26_Bird%27s_Nest.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
+                    <li><strong>頤和園・萬壽山與昆明湖：</strong>攝影 xiquinhosilva。來源 <a class="text-palace-red underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg">Wikimedia Commons</a>。授權 <a class="text-palace-red underline underline-offset-2" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 頁尾祝福 -->
+        <footer class="text-center pt-6 pb-8 text-palace-muted text-sm space-y-2">
+            <div class="gold-divider max-w-xs mx-auto mb-4"></div>
+            <p class="font-serif text-base text-palace-ink font-bold">祝一家六口北京春遊順心愉快、長者身體安康！</p>
+            <p class="no-print">提示：可將本網頁加入手機書籤，或點擊頂部「一鍵複製」傳送至家庭群組。</p>
+            <p class="text-xs leading-relaxed">各景點相片下方及頁末「相片來源與授權」均註明攝影者、來源與授權。</p>
+        </footer>
+
+    </main>
+
+    <!-- 隱藏純文字模板（供一鍵複製使用） -->
+    <textarea id="plain-text-template" class="sr-only" aria-hidden="true" readonly>【北京 4 日 3 夜長者友善行程指南】
+日期：4月1日（週四）至 4月4日（週日）｜共 4 日 3 夜
+假期：2027 年清明為 4 月 5 日；內地假期 4 月 3–5 日。3 日與 4 日都要預期人潮與車潮
+人數：6 位成人（含 2 位長者）
+天氣：春季約 8°C–20°C，早晚溫差大、百花盛開、偏乾燥
+原則：每日 1–2 個核心景點、少走回頭路、善用包車與代步工具
+
+====================
+一、每日行程
+====================
+【Day 1｜4月1日（週四）抵達與老北京初體驗】
+• 上午：抵達北京，專車接機／接站前往酒店。入住時間 14:00，較早抵達只能先寄放行李
+• 下午：天壇公園（重點看祈年殿、丹陛橋、回音壁）。建議：上午抵達可保留天壇與前門，南門進、北門出；午後才抵達則縮短天壇，或改由東門進出
+  * 貼士：全園多平路、樹蔭多，無障礙設施完善；第一天不排太滿讓長者適應。
+• 晚上：前門大街／鮮魚口漫步；晚餐品嚐老字號烤鴨（便宜坊、全聚德）或涮羊肉。
+
+【Day 2｜4月2日（週五）皇城中軸線精華】
+• 上午：天安門廣場須另行預約，不能以故宮門票代替 → 故宮博物院（只走中軸線三大殿＋珍寶館，約 3 小時）
+  * 貼士：午門可免費租借輪椅，或自備摺疊拐杖凳；免逛東西六宮省體力。
+• 下午：故宮神武門出。建議：景山列為第一個可刪項目；若仍有體力，可只在山下拍照或坐電瓶車，不強求登頂。回酒店僅十餘分鐘車程可午休。
+• 晚上：什剎海／後海散步（可坐人力三輪車遊胡同）；晚餐吃京菜（四季民福、花家怡園）。建議先選定分店，兩家旗艦店都不在什剎海邊。
+
+【Day 3｜4月3日（週六）長城好漢與奧運夜景】
+• 上午：07:30–08:00 或略早酒店包車出發 → 慕田峪長城（車程約 1.5 小時／70 公里，人流比八達嶺少、春季山花盛開）。當日已是清明假期首日。抵達後即乘纜車
+  * 貼士：2027 年清明為 4 月 5 日，內地假期 4 月 3–5 日；3 日與 4 日都要預期人潮與車潮。上車前先去洗手間，抵達景區遊客中心門口有洗手間。
+• 下午：纜車到達 14 號敵樓附近。14 至 18 號相對平緩但仍有斜坡與台階；19 至 20 號是較陡的好漢坡。建議長者視體力在 15 至 18 號之間折返。維持 14:30–15:30 下山返程，並預留假期車程，回酒店休息。
+• 晚上：建議長者仍有體力才去奧林匹克公園（鳥巢、水立方外圍看夜景，路面平坦寬敞）。
+
+【Day 4｜4月4日（週日）皇家園林與返程】
+• 上午：頤和園當日為清明假期，會有假期人潮，宜早入園。建議長廊只走一段，或改看十七孔橋；可搭昆明湖遊船省腳力
+  * 貼士：平路多，四月柳樹發芽桃花盛開，長廊處處有長椅可隨時休息。
+• 下午：建議若回程在中午前後，不要再回王府井取行李；前一晚先買手信（如稻香村京式糕點），由頤和園直接送機／送站。若仍回酒店，請在 12:00 前取行李或先寄存。
+
+====================
+二、住宿資訊
+====================
+• 推薦酒店：北京金茂萬麗酒店（Renaissance Beijing Wangfujing Hotel）
+• 地址：東城區王府井大街 57 號
+⚠️ 重要提醒：切勿訂錯朝陽區東三環 CBD 的「富力萬麗（Capital）」，距離故宮約 7 公里且早晚高峰易塞車。
+• 酒店優勢：鄰近中國美術館、故宮、景山、天安門（車程十餘分鐘，方便長者回房午休）；旁為王府井商圈；門口方便 7–9 座商務包車停靠；步行約 6 分鐘達地鐵「中國美術館站」。
+• 房型策略：3 間房建議選「1 間西向高樓層故宮景觀房（給長者或大家集合遠眺紫禁城拍照）＋ 2 間標準豪華房」平衡預算；預算充裕可加選行政樓層（含下午茶與 Happy Hour）。
+
+====================
+三、交通與長城車程指南
+====================
+• 包車建議：接送機及 Day 3 長城（或全程）優先選 9 座車。6 人加行李時，7 座車通常連司機計算，乘客座位只有 6 個。
+• 市區短途：如不包車，可用高德地圖或滴滴打車呼叫「6 座商務車」，比叫兩部普通車方便集合。
+• 長城對比：王府井包車直達慕田峪（單程約 1.5 小時，酒店門口直達最省力）優於八達嶺高鐵（市區去清河站/北京北站需 30–40 分鐘＋提早安檢排隊轉乘，總耗時相近但較折騰）。
+
+====================
+四、預約搶票與行前清單
+====================
+[ ] 故宮門票：4月2日參觀，於 2027年3月26日 20:00 開放；提前 7 天晚上 20:00 於「故宮博物院」微信小程序搶票（現場不售票）。
+[ ] 天安門廣場：提前 1–7 天於「天安門廣場預約參觀」小程序另行預約。故宮門票不能代替廣場預約。4月2日的廣場預約於 2027年3月26日 12:00 開放。
+[ ] 長者優惠證件：故宮 60 歲或以上半價；天壇、頤和園免費；慕田峪外地長者半價。回鄉證可用於預約與入園，但故宮、頤和園、慕田峪官方長者優惠文字沒有明確寫出回鄉證，出發前請再確認。預約選長者票並隨身攜帶證件。
+[ ] 酒店預訂：預訂金茂萬麗酒店 3 間房（確認為 Wangfujing 分店）。入住時間 14:00。
+[ ] 包車預訂：預訂接送機及 4/3 慕田峪長城商務包車。建議 6 人加行李選 9 座車。
+[ ] 行李準備：洋蔥式穿搭（長袖＋輕羽絨或防風外套）、保濕護膚品、潤喉糖、摺疊拐杖凳。
+[ ] 飲食提醒：北京菜偏鹹偏油，點餐叮囑「少鹽少油」，多點熱湯及清淡時蔬。
+
+====================
+五、核實更正與行程建議
+====================
+更正：
+• 清明：2027年4月5日；內地假期4月3–5日。4月3日是假期首日，不是清明前夕。
+• 天安門廣場：提前1–7天預約；故宮門票不能代替廣場預約。4月2日廣場預約於3月26日12:00開放，故宮門票於同日20:00開放。
+• 慕田峪：纜車到14號敵樓附近。14–18號相對平緩但仍有斜坡與台階；19–20號為好漢坡。建議長者在15–18號之間折返。
+• 長者優惠：故宮60歲或以上半價；天壇、頤和園免費；慕田峪外地長者半價。回鄉證可用於預約與入園，但故宮、頤和園、慕田峪官方長者優惠文字沒有明確寫出回鄉證，出發前請再確認。
+建議（並非預訂）：
+• 4月1日：上午抵達可保留天壇與前門，南門進、北門出；午後才抵達則縮短天壇或改東門。酒店14:00入住，較早只能寄放行李。
+• 4月2日：廣場另行預約；故宮只走中軸線與珍寶館；景山為第一個可刪項目；四季民福或花家怡園先選定分店。
+• 4月3日：假期首日，07:30–08:00或略早出發；抵達後即乘纜車；長者走14–18號、略過19–20號；維持14:30–15:30返程並預留車程；長者仍有體力才去奧林匹克公園。
+• 4月4日：頤和園早入園，長廊只走一段或看十七孔橋。若中午前後回程，不要再回王府井取行李；前一晚買手信，由頤和園直接前往機場或車站。若回酒店，12:00前取行李或先寄存。
+• 交通：6人加行李建議9座車。</textarea>
+
+    <!-- 提示 Toast 通知框（取代原生 alert） -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-palace-ink text-white font-bold shadow-2xl flex items-center gap-2.5 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 no-print">
+        <span class="w-6 h-6 rounded-full bg-palace-jade text-white flex items-center justify-center text-sm">✓</span>
+        <span id="toast-message">已成功複製全文！</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 行前清單資料與 localStorage 狀態管理
+        // ==========================================
+        const CHECKLIST_STORAGE_KEY = 'beijing_2027_elderly_trip_checklist_v1';
+        const FONT_STORAGE_KEY = 'beijing_2027_large_font_mode';
+
+        const checklistData = [
+            {
+                id: 'palace_ticket',
+                tag: '必搶門票',
+                tagColor: 'bg-red-100 text-palace-red',
+                title: '故宮博物院門票（4/2 參觀 → 3/26 晚上 20:00 搶票）',
+                desc: '4月2日門票於 2027年3月26日 20:00 開放。提前 7 天晚上 20:00 準時於「故宮博物院」微信小程序實名搶票（現場不設售票處）。'
+            },
+            {
+                id: 'tiananmen_booking',
+                tag: '通行預約',
+                tagColor: 'bg-red-100 text-palace-red',
+                title: '天安門廣場預約參觀',
+                desc: '提前 1–7 天於「天安門廣場預約參觀」小程序另行預約。故宮門票不能代替廣場預約。4月2日的廣場預約於 2027年3月26日 12:00 開放。'
+            },
+            {
+                id: 'senior_id',
+                tag: '長者優惠',
+                tagColor: 'bg-amber-100 text-amber-900',
+                title: '長者優惠票種與隨身證件核對',
+                desc: '故宮 60 歲或以上為半價；天壇、頤和園免費；慕田峪外地長者為半價。回鄉證可用於預約與入園，但故宮、頤和園、慕田峪官方長者優惠文字沒有明確寫出回鄉證，出發前請再確認。預約時記得點選長者票，並每日隨身攜帶證件原件。'
+            },
+            {
+                id: 'hotel_booking',
+                tag: '住宿確認',
+                tagColor: 'bg-amber-100 text-amber-900',
+                title: '預訂北京金茂萬麗酒店 3 間房',
+                desc: '再次核對地址為東城區王府井大街 57 號（Wangfujing 分店），建議選「1 間故宮景觀房＋2 間豪華房」。入住時間為 14:00，較早抵達只能先寄放行李。'
+            },
+            {
+                id: 'car_charter',
+                tag: '交通預訂',
+                tagColor: 'bg-emerald-100 text-palace-jade',
+                title: '預訂接送機及 4/3 慕田峪長城商務包車',
+                desc: '建議 6 人加行李選 9 座車。7 座車通常連司機計算，乘客座位只有 6 個。確認含高速費與停車費，4/3 建議早上 07:30–08:00 或略早於酒店門口出發。'
+            },
+            {
+                id: 'luggage_pack',
+                tag: '行李裝備',
+                tagColor: 'bg-stone-200 text-stone-800',
+                title: '春季行李與長者貼心裝備',
+                desc: '採用洋蔥式穿搭（長袖＋輕羽絨或防風外套）、高保濕護膚品／潤唇膏、潤喉糖、舒適防滑波鞋及輕便「摺疊拐杖凳」。'
+            },
+            {
+                id: 'diet_note',
+                tag: '飲食健康',
+                tagColor: 'bg-stone-200 text-stone-800',
+                title: '家庭點餐健康提醒',
+                desc: '傳統京菜口味偏鹹偏油，點餐時主動叮囑侍應「少鹽少油」，每餐多配熱湯及清淡時蔬照顧長者腸胃。'
+            }
+        ];
+
+        let checkedState = {};
+
+        function loadChecklistState() {
+            try {
+                const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+                if (saved) {
+                    checkedState = JSON.parse(saved);
+                }
+            } catch (e) {
+                checkedState = {};
+            }
+        }
+
+        function saveChecklistState() {
+            try {
+                localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedState));
+            } catch (e) {
+                // 忽略私密瀏覽限制錯誤
+            }
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = '';
+
+            let completedCount = 0;
+
+            checklistData.forEach((item) => {
+                const isChecked = !!checkedState[item.id];
+                if (isChecked) completedCount++;
+
+                const row = document.createElement('label');
+                row.className = `flex items-start gap-4 p-5 sm:p-6 cursor-pointer transition select-none ${
+                    isChecked ? 'bg-palace-jadeBg/50' : 'hover:bg-amber-50/40'
+                }`;
+                row.setAttribute('for', `chk-${item.id}`);
+
+                row.innerHTML = `
+                    <div class="pt-1 shrink-0">
+                        <input
+                            type="checkbox"
+                            id="chk-${item.id}"
+                            ${isChecked ? 'checked' : ''}
+                            onchange="toggleCheckItem('${item.id}')"
+                            class="w-6 h-6 rounded-lg accent-[#2C6E58] cursor-pointer"
+                        />
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${item.tagColor}">${item.tag}</span>
+                            <span class="font-bold text-base sm:text-lg ${isChecked ? 'line-through text-palace-muted' : 'text-palace-ink'}">
+                                ${item.title}
+                            </span>
+                        </div>
+                        <p class="leading-relaxed ${isChecked ? 'text-palace-muted/80' : 'text-palace-muted'}">
+                            ${item.desc}
+                        </p>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            // 更新進度徽章與進度條
+            const total = checklistData.length;
+            const percentage = Math.round((completedCount / total) * 100);
+            document.getElementById('checklist-counter').textContent = `已完成 ${completedCount} / ${total} 項`;
+            document.getElementById('nav-progress-badge').textContent = `${completedCount}/${total}`;
+            document.getElementById('checklist-progress-bar').style.width = `${percentage}%`;
+        }
+
+        function toggleCheckItem(id) {
+            checkedState[id] = !checkedState[id];
+            saveChecklistState();
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            checkedState = {};
+            saveChecklistState();
+            renderChecklist();
+            showToast('已重設行前準備清單');
+        }
+
+        // ==========================================
+        // 2. 字體放大模式（標準 / 大字版）切換
+        // ==========================================
+        let isLargeFont = false;
+
+        function applyFontMode(large) {
+            isLargeFont = large;
+            const htmlEl = document.documentElement;
+            const btn = document.getElementById('btn-font-toggle');
+            const label = document.getElementById('font-toggle-label');
+
+            if (isLargeFont) {
+                htmlEl.classList.add('large-text-mode');
+                btn.classList.remove('bg-palace-goldLight', 'text-palace-ink');
+                btn.classList.add('bg-palace-red', 'text-white', 'border-palace-red');
+                btn.setAttribute('aria-pressed', 'true');
+                label.textContent = '標準字級';
+            } else {
+                htmlEl.classList.remove('large-text-mode');
+                btn.classList.add('bg-palace-goldLight', 'text-palace-ink');
+                btn.classList.remove('bg-palace-red', 'text-white', 'border-palace-red');
+                btn.setAttribute('aria-pressed', 'false');
+                label.textContent = '大字版';
+            }
+        }
+
+        function toggleFontSize() {
+            applyFontMode(!isLargeFont);
+            try {
+                localStorage.setItem(FONT_STORAGE_KEY, isLargeFont ? '1' : '0');
+            } catch (e) {}
+            showToast(isLargeFont ? '已切換至「長者大字閱讀模式」' : '已切換回「標準字體模式」');
+        }
+
+        // ==========================================
+        // 3. 每日行程展開/收合與單日篩選功能
+        // ==========================================
+        const dayOpenState = { 1: true, 2: true, 3: true, 4: true };
+        let allExpanded = true;
+
+        function toggleDayCard(dayNum) {
+            dayOpenState[dayNum] = !dayOpenState[dayNum];
+            const content = document.getElementById(`day-content-${dayNum}`);
+            const chevron = document.getElementById(`chevron-${dayNum}`);
+
+            if (dayOpenState[dayNum]) {
+                content.classList.remove('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            }
+            updateExpandAllBtnLabel();
+        }
+
+        function toggleAllDays() {
+            allExpanded = !allExpanded;
+            [1, 2, 3, 4].forEach((d) => {
+                dayOpenState[d] = allExpanded;
+                const content = document.getElementById(`day-content-${d}`);
+                const chevron = document.getElementById(`chevron-${d}`);
+                if (allExpanded) {
+                    content.classList.remove('hidden');
+                    chevron.style.transform = 'rotate(0deg)';
+                } else {
+                    content.classList.add('hidden');
+                    chevron.style.transform = 'rotate(180deg)';
+                }
+            });
+            updateExpandAllBtnLabel();
+        }
+
+        function updateExpandAllBtnLabel() {
+            const anyOpen = Object.values(dayOpenState).some(Boolean);
+            allExpanded = anyOpen;
+            document.getElementById('btn-expand-all').textContent = anyOpen ? '收合全部' : '展開全部';
+        }
+
+        function filterDays(target) {
+            // 更新按鈕狀態
+            document.querySelectorAll('.day-filter-btn').forEach((btn) => {
+                btn.classList.remove('bg-palace-red', 'text-white', 'font-bold', 'shadow-sm');
+                btn.classList.add('text-palace-ink', 'font-medium');
+            });
+            const activeBtn = document.getElementById(`filter-${target}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-palace-red', 'text-white', 'font-bold', 'shadow-sm');
+                activeBtn.classList.remove('text-palace-ink', 'font-medium');
+            }
+
+            // 篩選卡片並自動展開所選日
+            document.querySelectorAll('.day-card').forEach((card) => {
+                const cardDay = Number(card.getAttribute('data-day'));
+                if (target === 'all' || cardDay === target) {
+                    card.classList.remove('hidden');
+                    if (target !== 'all' && !dayOpenState[cardDay]) {
+                        toggleDayCard(cardDay);
+                    }
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // 4. 一鍵複製全文（兼容 iframe 環境）與 Toast 通知
+        // ==========================================
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        function copyFullItinerary() {
+            const textarea = document.getElementById('plain-text-template');
+            textarea.classList.remove('sr-only');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+
+            try {
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    showToast('已複製完整行程！可直接貼上至 WhatsApp 或微信');
+                } else {
+                    showToast('複製失敗，請手動選取文字複製');
+                }
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字複製');
+            } finally {
+                textarea.classList.add('sr-only');
+                window.getSelection().removeAllRanges();
+            }
+        }
+
+        // 頁面初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            loadChecklistState();
+            renderChecklist();
+
+            try {
+                if (localStorage.getItem(FONT_STORAGE_KEY) === '1') {
+                    applyFontMode(true);
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
