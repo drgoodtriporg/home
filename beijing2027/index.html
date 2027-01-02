@@ -248,6 +248,16 @@
             border-radius: 0 0.85rem 0.85rem 0;
             padding: 0.95rem 1rem;
         }
+        .option-b {
+            background: #F6EED5;
+            border: 1px solid #C59B27;
+            border-radius: 1rem;
+            padding: 1rem 1.05rem;
+        }
+        .option-b h4 {
+            font-weight: 700;
+            color: #8E2323;
+        }
 
         @media print {
             body {
@@ -357,7 +367,7 @@
                     <span class="w-2 h-7 bg-palace-red rounded-full inline-block"></span>
                     航班資料
                 </h2>
-                <p class="text-palace-muted text-sm mt-1">以下只列出公開航班資料。兩段航班均已確認。</p>
+                <p class="text-palace-muted text-sm mt-1">以下只列出公開航班資料。兩段航班均已確認。原行程仍是主計劃；因應航班時間的調整見 Option B，屬建議，並非預訂。</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -383,6 +393,13 @@
                     <p>香港國際機場一號客運大樓 17:25 抵達</p>
                     <p class="text-palace-muted">寄艙行李：1 件，最多 23 公斤</p>
                 </div>
+            </div>
+
+            <div id="option-b" class="option-b space-y-2">
+                <h3 class="font-serif text-xl font-bold text-palace-ink">Option B｜因應航班時間的建議</h3>
+                <p>此方案只供參考，並非已改訂行程。Day 2 與 Day 3 維持原計劃。</p>
+                <p>Day 1：CX390 於 12:25 抵達首都機場三號客運大樓。入境、取行李並進城後，先到酒店放下行李。入住時間 14:00。建議放下行李後才去天壇；若抵達較慢，縮短天壇。晚上若仍有時間，可保留前門。</p>
+                <p>Day 4：CX391 於 13:40 從首都機場三號客運大樓起飛。建議當日不要排頤和園。頤和園在西北，機場在東北；6 人同行並有 2 位長者，加上清明假期車潮。建議前一晚買手信，再由酒店前往機場。</p>
             </div>
         </section>
 
@@ -416,7 +433,7 @@
                     <button onclick="toggleDayCard(1)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">Day 1｜4月1日</span>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">抵達北京</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">抵達與老北京初體驗</h3>
                         </div>
                         <span id="chevron-1" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -426,17 +443,16 @@
                     <div id="day-content-1" class="day-content p-5 sm:p-7 space-y-5">
                         <div class="day-slots">
                             <div class="day-slot">
-                                <div class="slot-kicker slot-am">中午</div>
+                                <div class="slot-kicker slot-am">上午</div>
                                 <div class="slot-body">
-                                    <p>CX390 於 12:25 抵達首都機場三號客運大樓。之後入境、取行李，再由專車進城。</p>
-                                    <p>酒店 14:00 入住。建議先到酒店放下行李。</p>
+                                    <p>抵達後由專車接機或接站，直接前往王府井酒店。入住時間 14:00，較早抵達可先寄放行李。</p>
                                 </div>
                             </div>
                             <div class="day-slot">
                                 <div class="slot-kicker slot-pm">下午</div>
                                 <div class="slot-body">
-                                    <p>建議：放下行李後才去天壇公園，重點看祈年殿、丹陛橋、回音壁。</p>
-                                    <p>若入境或車程較慢，縮短天壇，只看祈年殿一帶，或改由東門進出。</p>
+                                    <p>天壇公園，重點看祈年殿、丹陛橋、回音壁。</p>
+                                    <p>建議：上午抵達可走天壇與前門，南門進、北門出。午後才到則縮短天壇，或改由東門進出。</p>
                                 </div>
                             </div>
                             <div class="day-slot">
@@ -483,7 +499,13 @@
 
                         <div class="tip-box">
                             <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
-                            <p class="text-palace-ink mt-1">天壇多平路、樹蔭多。第一天先完成入境與入住，再按體力決定天壇走多遠。</p>
+                            <p class="text-palace-ink mt-1">天壇多平路、樹蔭多，無障礙設施完善。第一天行程宜鬆，方便長者適應氣候。</p>
+                        </div>
+
+                        <div class="option-b space-y-2">
+                            <h4>Option B｜建議，並非預訂</h4>
+                            <p>CX390 於 12:25 抵達首都機場三號客運大樓。入境、取行李並進城後，先到酒店放下行李。入住時間 14:00。</p>
+                            <p>建議放下行李後才去天壇。若抵達較慢，縮短天壇。晚上若仍有時間，可保留前門大街與晚餐。</p>
                         </div>
                     </div>
                 </article>
@@ -602,7 +624,6 @@
                                 <div class="slot-kicker slot-night">晚上</div>
                                 <div class="slot-body">
                                     <p>建議：長者仍有體力，才去奧林匹克公園看鳥巢、水立方夜景。園區步道平坦。若已疲累，直接回酒店。</p>
-                                    <p>建議：今晚先買好回程手信，翌日可直接由酒店前往機場。</p>
                                 </div>
                             </div>
                         </div>
@@ -635,7 +656,7 @@
                     <button onclick="toggleDayCard(4)" class="w-full text-left px-5 sm:px-7 py-5 bg-gradient-to-r from-palace-redBg to-white border-b border-stone-200/80 flex items-center justify-between gap-4 hover:bg-amber-50/40 transition">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="px-3.5 py-1.5 rounded-xl bg-palace-red text-white font-serif font-bold text-base shadow-sm">Day 4｜4月4日</span>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">退房與返港</h3>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-palace-ink">皇家園林與平安返程</h3>
                         </div>
                         <span id="chevron-4" class="text-palace-red p-1.5 rounded-full bg-white border border-stone-200 shadow-sm transition-transform duration-200 no-print">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
@@ -647,14 +668,21 @@
                             <div class="day-slot">
                                 <div class="slot-kicker slot-am">上午</div>
                                 <div class="slot-body">
-                                    <p>建議：當日不要排頤和園。頤和園在西北，首都機場在東北；6 人同行並有 2 位長者，加上清明假期車潮，來回不合適。</p>
-                                    <p>酒店 12:00 前退房。手信建議前一晚買好，例如認明「三禾標誌」的稻香村京式糕點。</p>
+                                    <p>頤和園當日仍在清明假期，宜早入園。建議由新建宮門或東宮門進入，長廊只走一段，或改看十七孔橋。可乘昆明湖遊船省腳力。</p>
                                 </div>
                             </div>
                             <div class="day-slot">
                                 <div class="slot-kicker slot-pm">下午</div>
                                 <div class="slot-body">
-                                    <p>CX391 於 13:40 從首都機場三號客運大樓起飛。建議由酒店直接前往機場，預留假期車程與出境時間。</p>
+                                    <p>若回程在中午前後，不要再回王府井取行李。前一晚先買手信，例如認明「三禾標誌」的稻香村京式糕點，再由頤和園直接送機或送站。</p>
+                                    <p>若仍回酒店，請在 12:00 前取行李或先寄存。若仍回到王府井，晚餐可考慮大董（金寶街店），此為建議，並非預訂。</p>
+                                    <ul class="place-list">
+                                        <li>
+                                            <span class="place-name">大董</span>
+                                            <span class="place-meta">金寶街店・建議</span>
+                                            <a class="place-link" href="https://m.dianping.com/shop/536239699" target="_blank" rel="noopener">大眾點評</a>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -663,14 +691,19 @@
                             <img src="summer-palace.jpg" alt="頤和園萬壽山與昆明湖" width="1000" height="665" loading="lazy">
                             <figcaption>
                                 <strong>頤和園・萬壽山與昆明湖</strong>
-                                <span class="sight-credit">4月4日因回程航班，建議不排此行程。</span>
                                 <span class="sight-credit">攝影：xiquinhosilva。來源：<a href="https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg">Wikimedia Commons</a>。授權：<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
                             </figcaption>
                         </figure>
 
                         <div class="tip-box">
                             <h4 class="font-bold text-palace-jade text-base">長者友善貼士</h4>
-                            <p class="text-palace-ink mt-1">4 月 4 日仍在假期內。建議預留充足時間由王府井前往首都機場，避免趕路。</p>
+                            <p class="text-palace-ink mt-1">頤和園沿湖平路多，長廊兩側有長椅。4 月 4 日仍在假期內，宜縮短步行範圍。</p>
+                        </div>
+
+                        <div class="option-b space-y-2">
+                            <h4>Option B｜建議，並非預訂</h4>
+                            <p>CX391 於 13:40 從首都機場三號客運大樓起飛。建議當日不要排頤和園。頤和園在西北，機場在東北；6 人同行並有 2 位長者，加上清明假期車潮。</p>
+                            <p>建議前一晚買手信，酒店 12:00 前退房，再由酒店直接前往機場。</p>
                         </div>
                     </div>
                 </article>
@@ -895,9 +928,10 @@
 回程：CX391 4月4日 北京首都國際機場三號客運大樓 13:40 → 香港國際機場一號客運大樓 17:25。已確認。經濟艙。寄艙行李 1 件，最多 23 公斤。
 
 Day 1｜4月1日
-中午：CX390 12:25 抵達首都機場三號客運大樓。入境、取行李後專車進城。酒店 14:00 入住，建議先放下行李。
-下午：建議放下行李後才去天壇。若入境或車程較慢，縮短天壇。
+上午：專車接機／接站往王府井酒店。14:00 入住，較早可寄行李。
+下午：天壇公園。上午抵達可走天壇與前門；午後才到則縮短天壇。
 晚上：前門大街／鮮魚口。晚餐可選便宜坊鮮魚口店、全聚德前門店；或回酒店附近選大董金寶街店（建議，並非預訂）。
+Option B（建議）：12:25 抵達後先放下行李，再去天壇；較慢則縮短。晚上有時間可保留前門。
 
 Day 2｜4月2日
 上午：天安門廣場另行預約，再入故宮，只走中軸線與珍寶館。
@@ -907,12 +941,12 @@ Day 2｜4月2日
 Day 3｜4月3日
 上午：07:30–08:00 包車去慕田峪，抵達後即乘纜車。
 下午：長者可走 14 至 18 號，14:30–15:30 返程。
-晚上：仍有體力才去奧林匹克公園夜景。建議今晚先買手信。
+晚上：仍有體力才去奧林匹克公園夜景。
 
 Day 4｜4月4日
-建議：不要排頤和園。頤和園在西北，機場在東北，假期車程不合適。
-上午：12:00 前退房。
-下午：由酒店前往首都機場三號客運大樓。CX391 13:40 起飛。
+上午：頤和園早入園，長廊只走一段或看十七孔橋。
+下午：中午前回程則不要再回王府井取行李。若回酒店，12:00 前取行李。
+Option B（建議）：不要排頤和園。前一晚買手信，由酒店前往首都機場。CX391 13:40 起飛。
 
 住宿
 北京金茂萬麗酒店（Renaissance Beijing Wangfujing Hotel）
