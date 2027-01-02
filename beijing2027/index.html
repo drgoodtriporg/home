@@ -73,6 +73,44 @@
             background: linear-gradient(90deg, transparent, #C59B27, transparent);
         }
 
+        .sight-photo {
+            margin: 0;
+        }
+        .sight-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            border: 1px solid #E5DCCB;
+            background: #FAF7F2;
+        }
+        .sight-photo-portrait img {
+            max-height: 18rem;
+            object-fit: cover;
+            object-position: center 38%;
+        }
+        .sight-photo figcaption {
+            margin-top: 0.45rem;
+            color: #5C534E;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .sight-photo figcaption strong {
+            display: block;
+            color: #221E1D;
+            font-weight: 700;
+        }
+        .sight-credit {
+            display: block;
+            margin-top: 0.15rem;
+            font-size: 0.75rem;
+        }
+        .sight-credit a {
+            color: #8E2323;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
         /* 列印樣式優化 */
         @media print {
             body {
@@ -91,6 +129,10 @@
             }
             .day-content {
                 display: block !important;
+            }
+            .sight-photo img {
+                max-height: 12rem;
+                object-fit: cover;
             }
         }
     </style>
@@ -279,6 +321,23 @@
                             </div>
                         </div>
 
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="tiantan-hall-of-prayer.jpg" alt="天壇公園祈年殿" width="1000" height="664" loading="lazy">
+                                <figcaption>
+                                    <strong>天壇公園・祈年殿</strong>
+                                    <span class="sight-credit">相片：yeowatzup / <a href="https://commons.wikimedia.org/wiki/File:Tiantan.jpg">Wikimedia Commons</a>，CC BY 2.0</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="qianmen-street.jpg" alt="前門大街步行街與正陽門" width="1000" height="666" loading="lazy">
+                                <figcaption>
+                                    <strong>前門大街</strong>
+                                    <span class="sight-credit">相片：Gary Todd / <a href="https://commons.wikimedia.org/wiki/File:Qianmen_Dajie_Walking_Street_and_Qianmen_Gate_(9870535725).jpg">Wikimedia Commons</a>，CC0</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
                         <!-- 長者友善貼士 -->
                         <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
                             <span class="text-xl shrink-0 mt-0.5">🌿</span>
@@ -339,6 +398,37 @@
                                     <strong>什剎海／後海</strong>湖畔散步（可乘搭傳統人力三輪車輕鬆遊胡同）；晚餐品嚐精緻京菜（如<strong>四季民福、花家怡園</strong>）。<strong>建議：</strong>先選定分店，兩家旗艦店都不在什剎海邊。
                                 </p>
                             </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="tiananmen-square.jpg" alt="天安門廣場北面的天安門城樓" width="1000" height="627" loading="lazy">
+                                <figcaption>
+                                    <strong>天安門廣場・天安門城樓</strong>
+                                    <span class="sight-credit">相片：xiquinhosilva / <a href="https://commons.wikimedia.org/wiki/File:Tiananmen_Square_(54137047250).jpg">Wikimedia Commons</a>，CC BY 2.0</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="forbidden-city.jpg" alt="從景山眺望故宮博物院" width="1000" height="500" loading="lazy">
+                                <figcaption>
+                                    <strong>故宮博物院</strong>
+                                    <span class="sight-credit">相片：Pixelflake / <a href="https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg">Wikimedia Commons</a>，CC BY-SA 3.0</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo sight-photo-portrait">
+                                <img src="jingshan-park.jpg" alt="景山公園萬春亭" width="1000" height="1333" loading="lazy">
+                                <figcaption>
+                                    <strong>景山公園</strong>
+                                    <span class="sight-credit">相片：Charlie fong馮成 / <a href="https://commons.wikimedia.org/wiki/File:Jingshan_park.jpg">Wikimedia Commons</a>，公有領域</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="shichahai.jpg" alt="什剎海湖畔倒影" width="1000" height="750" loading="lazy">
+                                <figcaption>
+                                    <strong>什剎海／後海</strong>
+                                    <span class="sight-credit">相片：FANG Chen / <a href="https://commons.wikimedia.org/wiki/File:Beijing_Shichahai_1.jpg">Wikimedia Commons</a>，CC BY-SA 2.0</span>
+                                </figcaption>
+                            </figure>
                         </div>
 
                         <!-- 長者友善貼士 -->
@@ -403,6 +493,23 @@
                             </div>
                         </div>
 
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <figure class="sight-photo">
+                                <img src="mutianyu-great-wall.jpg" alt="慕田峪長城城牆與敵樓" width="1000" height="666" loading="lazy">
+                                <figcaption>
+                                    <strong>慕田峪長城</strong>
+                                    <span class="sight-credit">相片：thierrytutin / <a href="https://commons.wikimedia.org/wiki/File:Great_Wall_of_China_at_Mutianyu_in_April_2010_(4563233752).jpg">Wikimedia Commons</a>，CC BY 2.0</span>
+                                </figcaption>
+                            </figure>
+                            <figure class="sight-photo">
+                                <img src="olympic-park-night.jpg" alt="奧林匹克公園鳥巢與水立方夜景" width="1000" height="750" loading="lazy">
+                                <figcaption>
+                                    <strong>奧林匹克公園・鳥巢與水立方</strong>
+                                    <span class="sight-credit">相片：Alberto Alerigi / <a href="https://commons.wikimedia.org/wiki/File:Water_Cube_(red_dots_version)_%26_Bird%27s_Nest.jpg">Wikimedia Commons</a>，CC BY 2.0</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
                         <!-- 長者友善貼士 -->
                         <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
                             <span class="text-xl shrink-0 mt-0.5">🌿</span>
@@ -454,6 +561,14 @@
                                 </p>
                             </div>
                         </div>
+
+                        <figure class="sight-photo">
+                            <img src="summer-palace.jpg" alt="頤和園萬壽山與昆明湖" width="1000" height="665" loading="lazy">
+                            <figcaption>
+                                <strong>頤和園・萬壽山與昆明湖</strong>
+                                <span class="sight-credit">相片：xiquinhosilva / <a href="https://commons.wikimedia.org/wiki/File:Longevity_Hill_of_the_Summer_Palace.jpg">Wikimedia Commons</a>，CC BY 2.0</span>
+                            </figcaption>
+                        </figure>
 
                         <!-- 長者友善貼士 -->
                         <div class="bg-palace-jadeBg border-l-4 border-palace-jade rounded-r-xl p-4 flex items-start gap-3">
@@ -766,6 +881,7 @@
             <div class="gold-divider max-w-xs mx-auto mb-4"></div>
             <p class="font-serif text-base text-palace-ink font-bold">祝一家六口北京春遊順心愉快、長者身體安康！</p>
             <p class="no-print">提示：可將本網頁加入手機書籤，或點擊頂部「一鍵複製」傳送至家庭群組。</p>
+            <p class="text-xs leading-relaxed">景點相片取自 Wikimedia Commons，各圖下方註明作者與授權。CC BY 與 CC BY-SA 相片須保留署名；CC0 與公有領域相片可自由使用。</p>
         </footer>
 
     </main>
