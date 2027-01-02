@@ -189,14 +189,39 @@
         }
         .sight-credit {
             display: block;
-            margin-top: 0.15rem;
-            font-size: 0.78rem;
+            margin-top: 0.08rem;
+            font-size: 0.62rem;
+            line-height: 1.25;
+            color: #5C534E;
         }
         .sight-credit a,
         .credit-link {
-            color: #8E2323;
+            color: #5C534E;
             text-decoration: underline;
-            text-underline-offset: 2px;
+            text-underline-offset: 1px;
+        }
+        #credits {
+            color: #5C534E;
+        }
+        #credits .credits-kicker,
+        #credits h2,
+        #credits ul,
+        #credits li,
+        #credits strong,
+        #credits a {
+            font-size: 0.62rem;
+            line-height: 1.25;
+            color: #5C534E;
+        }
+        #credits h2 {
+            font-weight: 600;
+        }
+        #credits ul {
+            display: grid;
+            gap: 0.2rem;
+        }
+        #credits .credits-card {
+            padding: 0.7rem 0.85rem;
         }
 
         .place-link {
@@ -883,16 +908,15 @@
             <div id="checklist-items" class="bg-palace-card rounded-3xl imperial-border divide-y divide-stone-200/80 overflow-hidden"></div>
         </section>
 
-        <section id="credits" class="scroll-mt-28 space-y-5 section-block">
-            <div class="border-b-2 border-palace-gold/30 pb-4">
-                <span class="text-palace-red font-bold text-sm tracking-widest uppercase">Photo Credits</span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-palace-ink flex items-center gap-2.5 mt-0.5">
-                    <span class="w-2 h-7 bg-palace-gold rounded-full inline-block"></span>
+        <section id="credits" class="scroll-mt-28 space-y-2 section-block">
+            <div class="border-b border-palace-gold/30 pb-1.5">
+                <span class="credits-kicker tracking-widest uppercase">Photo Credits</span>
+                <h2 class="mt-0.5">
                     相片來源與授權
                 </h2>
             </div>
-            <div class="bg-palace-card rounded-3xl imperial-border p-5 sm:p-8">
-                <ul class="space-y-3 text-palace-ink text-sm sm:text-base">
+            <div class="credits-card bg-palace-card rounded-2xl imperial-border">
+                <ul>
                     <li><strong>天壇公園・祈年殿：</strong>攝影 yeowatzup。來源 <a class="credit-link" href="https://commons.wikimedia.org/wiki/File:Tiantan.jpg">Wikimedia Commons</a>。授權 <a class="credit-link" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
                     <li><strong>前門大街：</strong>攝影 Gary Todd。來源 <a class="credit-link" href="https://commons.wikimedia.org/wiki/File:Qianmen_Dajie_Walking_Street_and_Qianmen_Gate_(9870535725).jpg">Wikimedia Commons</a>。授權 <a class="credit-link" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>。</li>
                     <li><strong>天安門廣場・天安門城樓：</strong>攝影 xiquinhosilva。來源 <a class="credit-link" href="https://commons.wikimedia.org/wiki/File:Tiananmen_Square_(54137047250).jpg">Wikimedia Commons</a>。授權 <a class="credit-link" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>。</li>
